@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Writing (or speaking) in chat, and signing in, with the remote. -->
+<resources>
+    <string name="composer_write">Write a message</string>
+    <string name="composer_to">Message to %1$s</string>
+    <string name="composer_speak">Speak your message</string>
+    <string name="composer_hint">Press OK on the box to type. Hold OK while watching to open this quickly.</string>
+    <string name="composer_hint_voice">Press OK on the box to type, or on the microphone to speak.</string>
+    <string name="composer_tv_language">TV language</string>
+    <string name="composer_starting">Starting the microphone…</string>
+    <string name="composer_listening">Listening… say your message.</string>
+    <string name="composer_check">Check your message, then press OK to send it.</string>
+    <string name="composer_not_heard">Didn\'t catch that. Press the microphone to try again.</string>
+    <string name="composer_no_speech">This TV has no speech service. You can still type your message.</string>
+    <string name="composer_speech_offline">Speech needs the internet. Check the connection and try again.</string>
+    <string name="composer_speech_failed">The microphone didn\'t start. Try again, or type your message.</string>
+    <string name="composer_mic_denied">Microphone access is off. Turn it on in the TV\'s settings (Apps), or type your message.</string>
+    <string name="composer_sending">Sending…</string>
+    <string name="composer_sent">Message sent</string>
+    <string name="composer_not_ready">Chat isn\'t ready yet.</string>
+    <string name="composer_sign_in">Sign in to Kick to chat.</string>
+    <string name="composer_channel_changed">The stream has changed, so this wasn\'t sent.</string>
+    <string name="tv_login_type">Type it on the TV</string>
+    <string name="tv_login_open">Open kick.com</string>
+    <string name="tv_login_title">Your Kick login</string>
+    <string name="tv_login_user">Email or username</string>
+    <string name="tv_login_password">Password</string>
+    <string name="tv_login_code_title">Enter the code Kick emailed you</string>
+    <string name="tv_login_code">Verification code</string>
+    <string name="tv_login_code_sent">Kick sent a code to your email. Enter it here.</string>
+    <string name="settings_home_banner">Featured banner on Home</string>
+    <string name="settings_home_banner_about">A large picture at the top. Off, Home opens on the live channels you follow</string>
+</resources>

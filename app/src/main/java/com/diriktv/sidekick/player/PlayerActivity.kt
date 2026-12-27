@@ -439,8 +439,15 @@ class PlayerActivity : FragmentActivity() {
         return runCatching { enterPictureInPictureMode(pipParams()) }.getOrDefault(false)
     }
 
+    /** Chat's voice prompt or a permission question is opening over the player: that isn't leaving. */
+    internal var holdPip = false
+        set(v) {
+            field = v
+            updatePip()
+        }
+
     /** Leaving with Home shrinks the stream into a corner when it's playing (Settings → Playback). */
-    private val wantsAutoPip get() = prefs.autoPip && !isFinishing && player.isPlaying && errorView.visibility != View.VISIBLE
+    private val wantsAutoPip get() = prefs.autoPip && !holdPip && !isFinishing && player.isPlaying && errorView.visibility != View.VISIBLE
 
     /**
      * The corner window's shape (the video's own, within what Android allows), its play/pause
@@ -1558,6 +1565,10 @@ class PlayerActivity : FragmentActivity() {
         KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER,
     )
 
+    private val okKeys = setOf(KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER)
+    /** OK went down over the bare stream and hasn't been let go. */
+    private var okHeld = false
+
     // Overriding Activity.dispatchKeyEvent is standard; lint trips on AndroidX's restricted override of it.
     @SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
@@ -1584,6 +1595,17 @@ class PlayerActivity : FragmentActivity() {
             val ok = event.keyCode in setOf(KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER)
             if (ok) {
                 if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) card.play()
+                return true
+            }
+        }
+        // Holding OK over the stream goes straight to writing in chat.
+        if (event.keyCode in okKeys) {
+            if (event.action == KeyEvent.ACTION_UP) okHeld = false
+            else if (okHeld && event.repeatCount > 0) {
+                if (event.isLongPress && mode != Mode.VOD) {
+                    okHeld = false
+                    ChatComposer.show(this)
+                }
                 return true
             }
         }
@@ -1639,7 +1661,10 @@ class PlayerActivity : FragmentActivity() {
                     KeyEvent.KEYCODE_DPAD_RIGHT -> { queueSeek(seekStep(), event.repeatCount); return true }
                     KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER,
                     KeyEvent.KEYCODE_DPAD_UP -> {
-                        if (event.repeatCount == 0) controls.show()
+                        if (event.repeatCount == 0) {
+                            okHeld = event.keyCode in okKeys
+                            controls.show()
+                        }
                         return true
                     }
                     // ▼ brings up the live channels you follow, to switch to one.

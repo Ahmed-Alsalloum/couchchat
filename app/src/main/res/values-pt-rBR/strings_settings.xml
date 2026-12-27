@@ -168,7 +168,7 @@
     <string name="settings_card_size_ask">Com cards menores, cabem mais em cada fileira do Início.</string>
     <string name="settings_start_page">Página inicial</string>
     <string name="settings_start_page_about">Onde o app abre</string>
-    <string name="settings_start_page_ask">A página em que o Sidekick abre.</string>
+    <string name="settings_start_page_ask">A página em que o CouchChat abre.</string>
     <string name="settings_stream_language">Idioma das lives</string>
     <string name="settings_stream_language_about">Filtra as fileiras do Início</string>
     <string name="settings_stream_language_ask">O Início mostra lives neste idioma.</string>
@@ -221,10 +221,10 @@
 
     <!-- ======== Settings: App ======== -->
 
-    <string name="settings_about">Sobre o Sidekick</string>
+    <string name="settings_about">Sobre o CouchChat</string>
     <string name="settings_about_about">App não oficial • sem vínculo com a Kick • privacidade e licença</string>
     <string name="settings_check_updates">Procurar atualizações</string>
-    <string name="settings_check_updates_about">As atualizações vêm de <xliff:g id="address" example="github.com/DIRIKtv/sidekick">%1$s</xliff:g></string>
+    <string name="settings_check_updates_about">As atualizações vêm de <xliff:g id="address" example="github.com/Ahmed-Alsalloum/couchchat">%1$s</xliff:g></string>
     <string name="settings_auto_updates">Atualizações automáticas</string>
     <string name="settings_auto_updates_about">Quando procurar uma versão nova e oferecê-la</string>
     <string name="settings_auto_updates_ask">Versões novas são oferecidas quando você abre o app.</string>
@@ -266,10 +266,10 @@
     <string name="settings_unpair_confirm_about">Todo celular que escaneou o código do chat para de funcionar até escanear o novo.</string>
     <string name="settings_unpair_confirm_button">Desconectar celulares</string>
     <string name="settings_unpair_done">Celulares desconectados</string>
-    <string name="settings_app_tips">Sidekick <xliff:g id="version" example="1.12.0">%1$s</xliff:g> • um app não oficial para a Kick, sem vínculo com a Kick\nDicas: segure OK (ou aperte ☰) em uma live para abrir o canal.\nNo player: ◀ ▶ avançam e voltam (segure para acelerar), ▲ ▼ mostram os controles, ☰ abre os ajustes (multitela, timer para dormir).</string>
+    <string name="settings_app_tips">CouchChat <xliff:g id="version" example="1.12.0">%1$s</xliff:g> • um app não oficial para a Kick, sem vínculo com a Kick\nDicas: segure OK (ou aperte ☰) em uma live para abrir o canal.\nNo player: ◀ ▶ avançam e voltam (segure para acelerar), ▲ ▼ mostram os controles, ☰ abre os ajustes (multitela, timer para dormir).</string>
     <string name="about_subtitle">Um app de TV gratuito e de código aberto para assistir à Kick.</string>
     <string name="about_unofficial">Sem vínculo com a Kick</string>
-    <string name="about_unofficial_about">O Sidekick é um app não oficial. Ele não é feito, endossado nem apoiado pela Kick. \"Kick\" é uma marca registrada de seu proprietário. O app usa o site público da Kick, que pode mudar a qualquer momento.</string>
+    <string name="about_unofficial_about">O CouchChat é um app não oficial. Ele não é feito, endossado nem apoiado pela Kick. \"Kick\" é uma marca registrada de seu proprietário. O app usa o site público da Kick, que pode mudar a qualquer momento.</string>
     <string name="about_privacy">Privacidade</string>
     <string name="about_privacy_about">Sem contas, anúncios ou rastreamento. Seu login da Kick fica nesta TV, criptografado, e só é enviado para a Kick. Os ajustes e o histórico do que você assistiu nunca saem do aparelho.</string>
     <string name="about_privacy_about_reports">Sem contas, anúncios ou rastreamento. Seu login da Kick fica nesta TV, criptografado, e só é enviado para a Kick. Os ajustes e o histórico do que você assistiu nunca saem do aparelho. Os relatórios de problemas só são enviados se você ativá-los em Ajustes → Feedback, e o que você escreve lá, só quando você aperta Enviar.</string>

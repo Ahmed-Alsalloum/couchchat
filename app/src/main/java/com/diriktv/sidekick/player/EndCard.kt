@@ -44,7 +44,7 @@ internal class EndCard(private val act: PlayerActivity) {
         orientation = LinearLayout.VERTICAL
         gravity = Gravity.CENTER_HORIZONTAL
     }
-    private val eyebrow = text(13f, AppFonts.Weight.BOLD, act.getColor(R.color.kick_green)).apply { letterSpacing = Fmt.spacing(act, 0.12f) }
+    private val eyebrow = text(13f, AppFonts.Weight.BOLD, act.getColor(R.color.kick_green_dim)).apply { letterSpacing = Fmt.spacing(act, 0.12f) }
     private val heading = text(30f, AppFonts.Weight.BLACK, act.getColor(R.color.text_primary))
     private val sub = text(15f, AppFonts.Weight.REGULAR, act.getColor(R.color.text_secondary))
     private val nextLabel = text(13f, AppFonts.Weight.BOLD, act.getColor(R.color.text_secondary)).apply { letterSpacing = Fmt.spacing(act, 0.12f) }
@@ -71,7 +71,7 @@ internal class EndCard(private val act: PlayerActivity) {
         ellipsize = android.text.TextUtils.TruncateAt.END
         gravity = Gravity.START
     }
-    private val nextMeta = text(14f, AppFonts.Weight.MEDIUM, act.getColor(R.color.kick_green)).apply { gravity = Gravity.START }
+    private val nextMeta = text(14f, AppFonts.Weight.MEDIUM, act.getColor(R.color.kick_green_dim)).apply { gravity = Gravity.START }
     /** Drains from full to empty over the countdown. */
     private val countdownBar = View(act).apply {
         background = GradientDrawable().apply { setColor(act.getColor(R.color.kick_green)); cornerRadius = act.dp(2).toFloat() }

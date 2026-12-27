@@ -21,7 +21,7 @@ import java.io.IOException
 
 /** Checks GitHub Releases for a newer APK and hands it to Android's package installer. */
 object Updater {
-    const val REPO = "DIRIKtv/sidekick"
+    const val REPO = "Ahmed-Alsalloum/couchchat"
     private const val DAILY_MS = 24 * 60 * 60 * 1000L
     /** Even in "every open" mode, don't ask GitHub again within this long (GitHub rate limits by IP). */
     private const val MIN_GAP_MS = 2 * 60 * 1000L
@@ -117,7 +117,7 @@ object Updater {
     fun cleanUp(context: Context) {
         val dir = File(context.cacheDir, "updates")
         dir.listFiles()?.forEach { f ->
-            val version = f.name.removePrefix("Sidekick-").removeSuffix(".apk")
+            val version = f.name.removePrefix("CouchChat-").removeSuffix(".apk")
             if (!isNewer(version, BuildConfig.VERSION_NAME)) f.delete()
         }
     }
@@ -125,7 +125,7 @@ object Updater {
     /** Downloads the release's APK, reporting bytes done and the total (0 when unknown) as it goes. */
     suspend fun download(context: Context, release: Release, onProgress: (done: Long, total: Long) -> Unit): File = withContext(Dispatchers.IO) {
         val dir = File(context.cacheDir, "updates").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
-        val file = File(dir, "Sidekick-${release.version}.apk")
+        val file = File(dir, "CouchChat-${release.version}.apk")
         if (!isGitHub(release.apkUrl.toHttpUrlOrNull()?.host)) refuse(R.string.update_error_not_github)
         KickApi.http.newCall(Request.Builder().url(release.apkUrl).build()).execute().use { resp ->
             // Followed redirects must end up on GitHub's own download servers too.

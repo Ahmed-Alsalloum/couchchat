@@ -468,52 +468,6 @@ fun stableId(key: String): Long {
 }
 
 /**
- * An icon with a small count bubble on its top-right corner (live follows on the Following
- * heart). Tint goes to the icon only, so the bubble keeps its own colors in every state.
- */
-class BadgedIcon(
-    private val icon: android.graphics.drawable.Drawable,
-    private val count: String,
-    fill: Int,
-    tf: android.graphics.Typeface,
-    /** Just a small dot, no number. */
-    private val dot: Boolean = false,
-    textColor: Int = 0xFFFFFFFF.toInt(),
-) : android.graphics.drawable.Drawable() {
-    private val bg = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { color = fill }
-    private val text = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
-        color = textColor
-        typeface = tf
-        textAlign = android.graphics.Paint.Align.CENTER
-    }
-    private val rect = android.graphics.RectF()
-
-    override fun draw(canvas: android.graphics.Canvas) {
-        icon.bounds = bounds
-        icon.draw(canvas)
-        val b = bounds
-        val h = b.height() * (if (dot) 0.34f else 0.62f)
-        text.textSize = h * 0.72f
-        val w = maxOf(h, text.measureText(count) + h * 0.5f)
-        val right = b.right + h * (if (dot) 0.15f else 0.38f)
-        val top = b.top - h * (if (dot) 0.05f else 0.3f)
-        rect.set(right - w, top, right, top + h)
-        canvas.drawRoundRect(rect, h / 2, h / 2, bg)
-        if (!dot) canvas.drawText(count, rect.centerX(), rect.centerY() - (text.ascent() + text.descent()) / 2, text)
-    }
-
-    override fun getIntrinsicWidth() = icon.intrinsicWidth
-    override fun getIntrinsicHeight() = icon.intrinsicHeight
-    override fun isStateful() = icon.isStateful
-    override fun onStateChange(state: IntArray): Boolean = icon.setState(state).also { invalidateSelf() }
-    override fun setTintList(tint: android.content.res.ColorStateList?) = icon.setTintList(tint)
-    override fun setAlpha(alpha: Int) { icon.alpha = alpha }
-    override fun setColorFilter(colorFilter: android.graphics.ColorFilter?) { icon.colorFilter = colorFilter }
-    @Deprecated("Deprecated in Java")
-    override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
-}
-
-/**
  * The focused card's outline glows gently in and out so it's easy to find from across the room.
  * Only one card has focus at a time, so one animator serves them all.
  */
@@ -553,39 +507,6 @@ object FocusGlow {
         if (v is ViewGroup) for (i in 0 until v.childCount) findOutline(v.getChildAt(i))?.let { return it }
         return null
     }
-}
-
-/**
- * The side menu's background: its own shade, easing into the page over the last [fadeDp] on a
- * smooth curve (many stops, dithered) so there's no visible seam or band where they meet.
- */
-class SoftEdgeBackground(context: Context, private val fadeDp: Int = 64) : android.graphics.drawable.Drawable() {
-    private val from = context.getColor(com.diriktv.sidekick.R.color.surface)
-    private val to = context.getColor(com.diriktv.sidekick.R.color.bg)
-    private val fade = context.dp(fadeDp).toFloat()
-    private val paint = android.graphics.Paint().apply { isDither = true }
-
-    override fun onBoundsChange(bounds: android.graphics.Rect) {
-        val start = (bounds.width() - fade).coerceAtLeast(0f)
-        val n = 12
-        val colors = IntArray(n + 1)
-        val stops = FloatArray(n + 1)
-        val argb = android.animation.ArgbEvaluator()
-        for (i in 0..n) {
-            val t = i / n.toFloat()
-            val eased = t * t * (3 - 2 * t) // smoothstep: no hard start or end to the fade
-            colors[i] = argb.evaluate(eased, from, to) as Int
-            stops[i] = t
-        }
-        paint.shader = android.graphics.LinearGradient(bounds.left + start, 0f, bounds.right.toFloat(), 0f,
-            colors, stops, android.graphics.Shader.TileMode.CLAMP)
-    }
-
-    override fun draw(canvas: android.graphics.Canvas) = canvas.drawRect(bounds, paint)
-    override fun setAlpha(alpha: Int) { paint.alpha = alpha }
-    override fun setColorFilter(colorFilter: android.graphics.ColorFilter?) { paint.colorFilter = colorFilter }
-    @Deprecated("Deprecated in Java")
-    override fun getOpacity() = android.graphics.PixelFormat.OPAQUE
 }
 
 /**

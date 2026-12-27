@@ -15,25 +15,27 @@ fi
 [ -f keystore.properties ] || { echo "keystore.properties missing: releases must be signed with the release key." >&2; exit 1; }
 notes=$(scripts/release-notes.sh "$version")   # fails early if CHANGELOG.md has no section for it
 
-# Without the DSN, a release would quietly go out with problem reports and feedback missing.
-grep -q '^sentry\.dsn=.' local.properties || [ -n "${SIDEKICK_SENTRY_DSN:-}" ] || {
-  echo "sentry.dsn missing from local.properties: problem reports would be left out of this release." >&2; exit 1; }
-
 build_log=$(mktemp); trap 'rm -f "$build_log"' EXIT
 ./gradlew lintRelease dist | tee "$build_log"
-apk="dist/Sidekick-$version.apk"
-cp "$apk" dist/Sidekick.apk   # fixed name -> stable .../releases/latest/download/Sidekick.apk link
+apk="dist/CouchChat-$version.apk"
+cp "$apk" dist/CouchChat.apk   # fixed name -> stable .../releases/latest/download/CouchChat.apk link
 
-git tag -a "$tag" -m "Sidekick $version"
+git tag -a "$tag" -m "CouchChat $version"
 git push origin "$tag"
-gh release create "$tag" "$apk" dist/Sidekick.apk --title "Sidekick $version" --notes "$notes"
+gh release create "$tag" "$apk" dist/CouchChat.apk --title "CouchChat $version" --notes "$notes"
 echo "Published $tag"
 
-# Makes this version's crash reports readable. The release is already out, so a failure here only warns.
-uuid=$(sed -n 's/.*--uuid \([0-9a-f-]*\).*/\1/p' "$build_log" | tail -1)
-upload=(sentry debug-file proguard upload diriktv/sidekick app/build/outputs/mapping/release/mapping.txt --uuid "$uuid")
-if [ -n "$uuid" ] && "${upload[@]}"; then
-  echo "Uploaded the mapping for problem reports"
-else
-  echo "WARNING: the mapping wasn't uploaded. Before the next build, run: ${upload[*]}" >&2
-fi
+# The short link for Downloader (ahmed-alsalloum.github.io/couchchat/tv.apk): the same file on GitHub Pages,
+# in a branch that only ever holds the newest one.
+site=$(mktemp -d)
+cp dist/CouchChat.apk "$site/tv.apk"
+cp scripts/site.html "$site/index.html"
+touch "$site/.nojekyll"
+git -C "$site" init -q -b gh-pages
+git -C "$site" config user.name "$(git config user.name)"
+git -C "$site" config user.email "$(git config user.email)"
+git -C "$site" config core.autocrlf false
+git -C "$site" add -A
+git -C "$site" commit -qm "CouchChat $version"
+git -C "$site" push -qf "$(git remote get-url origin)" gh-pages
+rm -rf "$site"

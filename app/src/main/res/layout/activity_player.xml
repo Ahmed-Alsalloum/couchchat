@@ -219,7 +219,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="sans-serif-medium"
-                            android:textColor="@color/kick_green"
+                            android:textColor="@color/kick_green_dim"
                             android:textSize="14sp" />
 
                         <!-- Shown when you follow the channel -->
@@ -412,6 +412,7 @@
                             android:textColor="@color/ctrl_icon"
                             android:textSize="14sp" />
                         <ImageButton android:id="@+id/btnChat" style="@style/CtrlButton" android:layout_marginStart="10dp" android:contentDescription="@string/chat" android:src="@drawable/ic_chat" />
+                        <ImageButton android:id="@+id/btnWrite" style="@style/CtrlButton" android:layout_marginStart="10dp" android:contentDescription="@string/composer_write" android:src="@drawable/ic_write" />
                         <ImageButton android:id="@+id/btnPhone" style="@style/CtrlButton" android:layout_marginStart="10dp" android:contentDescription="@string/phone_chat_title" android:src="@drawable/ic_phone" />
                         <ImageButton android:id="@+id/btnFollow" style="@style/CtrlButton" android:layout_marginStart="10dp" android:contentDescription="@string/follow" android:src="@drawable/ic_heart_outline" />
                         <ImageButton android:id="@+id/btnSettings" style="@style/CtrlButton" android:layout_marginStart="10dp" android:contentDescription="@string/nav_settings" android:src="@drawable/ic_settings" />

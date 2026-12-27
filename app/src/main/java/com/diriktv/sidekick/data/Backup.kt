@@ -130,7 +130,7 @@ object Backup {
             req.method == "GET" && req.path == "/backup.json" -> {
                 val ctx = app ?: return LocalHttp.respond(s, 404, "text/plain", "Not found")
                 LocalHttp.respondBytes(s, 200, "application/json", export(ctx).toString(1).toByteArray(Charsets.UTF_8),
-                    extraHeaders = "Content-Disposition: attachment; filename=\"sidekick-backup.json\"\r\n")
+                    extraHeaders = "Content-Disposition: attachment; filename=\"couchchat-backup.json\"\r\n")
             }
             req.method == "POST" && req.path == "/restore" -> {
                 val backup = runCatching { JSONObject(req.body) }.getOrNull()
@@ -149,12 +149,12 @@ object Backup {
 <meta name="referrer" content="no-referrer">
 <title>{{title}}</title>
 <style>
-:root{--g:#53FC18;--bg:#0B0E0F;--s:#16191C;--t:#EFEFF1;--t2:#A9ADB4}
+:root{--g:#CE1B40;--bg:#000;--s:#16191C;--t:#EFEFF1;--t2:#A9ADB4}
 body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px 20px}
 h1{font-size:22px;margin:0 0 6px}p{color:var(--t2);margin:0 0 18px}
 .card{background:var(--s);border-radius:16px;padding:18px;margin-bottom:16px}
 h2{font-size:17px;margin:0 0 4px}
-a.b,label.b{display:block;text-align:center;height:48px;line-height:48px;border-radius:24px;background:var(--g);color:#000;font-weight:800;text-decoration:none;margin-top:12px;cursor:pointer}
+a.b,label.b{display:block;text-align:center;height:48px;line-height:48px;border-radius:24px;background:var(--g);color:#fff;font-weight:800;text-decoration:none;margin-top:12px;cursor:pointer}
 input{display:none}#msg{margin-top:12px;color:var(--t2)}#msg.err{color:#ff8a8a}
 </style></head><body>
 <h1>{{heading}}</h1>

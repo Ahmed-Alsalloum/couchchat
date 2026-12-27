@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <!-- Sidekick is an app for watching Kick (a live-streaming site) on a TV, used with a remote. These files hold its
+    <!-- CouchChat is an app for watching Kick (a live-streaming site) on a TV, used with a remote. These files hold its
          text: strings.xml (menus, pages, messages), strings_settings.xml, strings_player.xml (watching and chat) and
          strings_phone.xml (pages a phone opens). To translate, copy the four into values-<language> and translate what's
          between the tags. donottranslate.xml isn't copied.
@@ -8,7 +8,7 @@
          - Keep %1$s, %2$d and <xliff:g> tags with what's in them; they can be moved within the sentence.
          - Give every plural the forms your language has (Android's quantities: zero, one, two, few, many, other).
          - Write ' as \' and " as \". Keep the double quotes around a whole text: they keep its extra spaces.
-         - Keep the names Kick, Sidekick, 7TV, GitHub and Sentry, and symbols such as ☰ ◀ ▶ • →.
+         - Keep the names Kick, CouchChat, 7TV, GitHub and Sentry, and symbols such as ☰ ◀ ▶ • →.
          - It's read from a sofa: short is better than exact, above all where a comment gives a length. -->
 
     <!-- ======== About this translation ======== -->
@@ -23,7 +23,7 @@
     <string name="on">On</string>
     <!-- State of a setting, a menu row or the sleep timer. -->
     <string name="off">Off</string>
-    <!-- Small note under the option Sidekick suggests, in a list of choices. -->
+    <!-- Small note under the option CouchChat suggests, in a list of choices. -->
     <string name="recommended">Recommended</string>
     <!-- Sizes offered for chat text and emotes. -->
     <string name="size_small">Small</string>
@@ -152,12 +152,12 @@
     <!-- Title of the list of changes after an update (the list itself stays in English). -->
     <string name="whats_new">What\'s new</string>
     <!-- After a crash. -->
-    <string name="crash_title">Sidekick closed unexpectedly</string>
+    <string name="crash_title">CouchChat closed unexpectedly</string>
     <!-- Small line above that title: when it happened. -->
     <string name="crash_eyebrow">Last time</string>
     <string name="crash_send_automatically">Send future reports automatically</string>
     <!-- Sentry is the name of the service that receives them. "Settings → Feedback" is a page in this app. -->
-    <string name="crash_send_automatically_about">From now on, the technical details of crashes and streams that won\'t play go to Sidekick\'s developer through Sentry. Your account, the channels you watch, your searches and chat are never included. You can turn this off in Settings → Feedback.</string>
+    <string name="crash_send_automatically_about">From now on, the technical details of crashes and streams that won\'t play go to CouchChat\'s developer through Sentry. Your account, the channels you watch, your searches and chat are never included. You can turn this off in Settings → Feedback.</string>
     <string name="crash_automatic_on">Problem reports are on. You can still report this crash here.</string>
     <string name="crash_dont_report">Don\'t report</string>
 
@@ -305,8 +305,8 @@
     <!-- Keep the numbers and the line breaks (\n). -->
     <string name="login_steps">"1.  Connect your phone to the same Wi-Fi as this TV\n2.  Scan the code with your phone\'s camera\n3.  Type your Kick login on your phone"</string>
     <!-- BACK is the remote's Back button, ☰ its menu button. -->
-    <string name="login_hint">"BACK cancels  •  ☰ signs in on the TV with the remote instead"</string>
-    <string name="login_unofficial">Sidekick is an unofficial app, not affiliated with Kick. Your login is only sent to <xliff:g id="address">kick.com</xliff:g>.</string>
+    <string name="login_hint">"BACK cancels"</string>
+    <string name="login_unofficial">CouchChat is an unofficial app, not affiliated with Kick. Your login is only sent to <xliff:g id="address">kick.com</xliff:g>.</string>
     <!-- Read out by a screen reader. -->
     <string name="login_qr_description">QR code: scan it to sign in on your phone</string>
     <string name="login_no_network">Phone sign-in needs the TV to be on Wi-Fi or Ethernet.</string>
@@ -318,10 +318,10 @@
     <string name="login_enter_code">Kick sent a verification code to your email. Enter it on your phone.</string>
     <string name="login_checking_code">Checking the code…</string>
     <string name="login_done">Signed in as <xliff:g id="user" example="ann">%1$s</xliff:g>. You can put your phone away.</string>
-    <string name="login_wrong_page">The TV isn\'t on <xliff:g id="address">kick.com</xliff:g>\'s sign-in page. Press ☰ to check it, then try again.</string>
-    <string name="login_code_wrong_page">The TV isn\'t on <xliff:g id="address">kick.com</xliff:g> right now. Press ☰ to check it, then try again.</string>
+    <string name="login_wrong_page">The TV isn\'t on <xliff:g id="address">kick.com</xliff:g>\'s sign-in page. Choose “Open kick.com” to check it, then try again.</string>
+    <string name="login_code_wrong_page">The TV isn\'t on <xliff:g id="address">kick.com</xliff:g> right now. Choose “Open kick.com” to check it, then try again.</string>
     <!-- Security check: a test that you're not a robot. -->
-    <string name="login_security_check">Kick may be asking for a security check. Press ☰ to finish it on the TV with the remote.</string>
+    <string name="login_security_check">Kick may be asking for a security check. Choose “Open kick.com” to finish it on the TV with the remote.</string>
 
     <!-- ======== Go-live alerts ======== -->
     <!-- A small card in the corner when a channel you follow starts streaming. -->
@@ -339,7 +339,7 @@
 
     <!-- ======== The TV's own home screen ======== -->
 
-    <!-- Name of Sidekick's row of live streams there. -->
+    <!-- Name of CouchChat's row of live streams there. -->
     <string name="tv_row_live">Live on Kick</string>
 
     <!-- ======== Screen readers ======== -->
@@ -458,23 +458,23 @@
     <string name="drops_streams_none">No eligible channels are live right now</string>
     <string name="drops_streams_none_about">Try again later or browse <xliff:g id="game" example="Rust">%1$s</xliff:g></string>
 
-    <!-- ======== Updating Sidekick ======== -->
+    <!-- ======== Updating CouchChat ======== -->
 
-    <!-- How often Sidekick looks for a new version of itself (Settings). -->
+    <!-- How often CouchChat looks for a new version of itself (Settings). -->
     <string name="update_schedule_open">Every time the app opens</string>
     <string name="update_schedule_daily">Once a day</string>
     <string name="update_schedule_off_about">Only when you check in Settings</string>
     <!-- Why an update was refused. -->
-    <string name="update_error_not_github">That update isn\'t from Sidekick\'s GitHub page, so it wasn\'t downloaded.</string>
+    <string name="update_error_not_github">That update isn\'t from CouchChat\'s GitHub page, so it wasn\'t downloaded.</string>
     <string name="update_error_redirected">The download was sent somewhere other than GitHub, so it was stopped.</string>
     <!-- %1$d is a technical error number, like 404. -->
     <string name="update_error_code">Download failed (%1$d)</string>
     <string name="update_error_empty">Empty download</string>
     <string name="update_error_other">Download failed</string>
     <string name="update_error_incomplete">The download isn\'t a complete app. Try again.</string>
-    <string name="update_error_not_sidekick">The download isn\'t Sidekick, so it won\'t be installed.</string>
+    <string name="update_error_not_sidekick">The download isn\'t CouchChat, so it won\'t be installed.</string>
     <!-- "Signed" is about the digital signature that proves who made an app. -->
-    <string name="update_error_signature">This update isn\'t signed by Sidekick\'s developer, so it won\'t be installed. Get Sidekick from <xliff:g id="address" example="github.com/DIRIKtv/sidekick">%1$s</xliff:g> instead.</string>
+    <string name="update_error_signature">This update isn\'t signed by CouchChat\'s developer, so it won\'t be installed. Get CouchChat from <xliff:g id="address" example="github.com/Ahmed-Alsalloum/couchchat">%1$s</xliff:g> instead.</string>
     <!-- No connection while downloading. -->
     <string name="update_error_offline">The download stopped. Check your internet connection, then try again.</string>
 
@@ -487,7 +487,7 @@
     <!-- The menu that offers a new version. (Its list of changes comes from the developer and stays in English.) -->
     <string name="update_available">Update available</string>
     <!-- In place of that list when it's empty. -->
-    <string name="update_no_notes">A newer version of Sidekick is ready.</string>
+    <string name="update_no_notes">A newer version of CouchChat is ready.</string>
     <string name="update_now">Update now</string>
     <string name="update_not_now">Not now</string>
     <string name="update_skip">Skip this version</string>
@@ -505,15 +505,15 @@
     <string name="update_long_wait">this could take a while</string>
     <string name="update_failed">Download didn\'t finish</string>
     <string name="update_ready">Ready to install</string>
-    <string name="update_downloaded">Sidekick <xliff:g id="version" example="1.13.0">%1$s</xliff:g> is downloaded.</string>
-    <!-- Buttons, verbs. "Allow installs" opens the TV's settings, where Sidekick has to be allowed to install apps;
+    <string name="update_downloaded">CouchChat <xliff:g id="version" example="1.13.0">%1$s</xliff:g> is downloaded.</string>
+    <!-- Buttons, verbs. "Allow installs" opens the TV's settings, where CouchChat has to be allowed to install apps;
          update_allow_about names the button update_install. -->
     <string name="update_install_now">Install now</string>
     <string name="update_install">Install</string>
     <string name="update_allow">Allow installs</string>
-    <string name="update_allow_about">Allow Sidekick to install updates, then choose Install.</string>
+    <string name="update_allow_about">Allow CouchChat to install updates, then choose Install.</string>
     <!-- The way through the settings of an Amazon Fire TV: use the words Fire TV has in your language. -->
-    <string name="update_allow_fire_tv">Open Settings → My Fire TV → Developer options → Install unknown apps, and turn on Sidekick.</string>
+    <string name="update_allow_fire_tv">Open Settings → My Fire TV → Developer options → Install unknown apps, and turn on CouchChat.</string>
     <!-- %1$s is a technical message from the TV. -->
     <string name="update_installer_error">Couldn\'t open the installer: <xliff:g id="message">%1$s</xliff:g></string>
 
@@ -522,15 +522,15 @@
          "Account" (settings_account), and keep the arrow. -->
 
     <!-- Kick's bot protection turned the app away. -->
-    <string name="error_kick_blocked">Kick\'s security check turned Sidekick away for now. This usually clears up within a few minutes.</string>
+    <string name="error_kick_blocked">Kick\'s security check turned CouchChat away for now. This usually clears up within a few minutes.</string>
     <string name="error_kick_rate_limited">Kick is limiting requests right now. Try again in a minute.</string>
     <string name="error_sign_in_expired">Your Kick sign-in has expired. Sign in again under Settings → Account.</string>
     <!-- The same, read on a phone. -->
     <string name="error_sign_in_expired_on_tv">Your Kick sign-in has expired. Sign in again on your TV (Settings → Account).</string>
     <string name="error_kick_not_found">Kick couldn\'t find that. It may have been renamed or removed.</string>
     <string name="error_kick_server">Kick is having trouble right now. Try again in a little while.</string>
-    <string name="error_kick_unexpected">Kick didn\'t answer the way Sidekick expected. Try again in a little while.</string>
-    <string name="error_kick_offline">Sidekick couldn\'t reach Kick. Check your internet connection, then try again.</string>
+    <string name="error_kick_unexpected">Kick didn\'t answer the way CouchChat expected. Try again in a little while.</string>
+    <string name="error_kick_offline">CouchChat couldn\'t reach Kick. Check your internet connection, then try again.</string>
     <string name="error_kick_other">Something went wrong talking to Kick. Try again in a little while.</string>
     <string name="error_no_connection">Couldn\'t reach Kick. Check your internet connection.</string>
     <!-- The same, read on a phone. -->
@@ -540,8 +540,8 @@
 
     <!-- After pressing Follow or Unfollow: it changed on this TV, but not on the Kick account. -->
     <string name="follow_saved_signed_out">Saved on this TV, but your Kick sign-in has expired. Sign in again to update your account.</string>
-    <string name="follow_saved_for_later">Saved on this TV. Kick didn\'t take the follow yet, so Sidekick will try again later.</string>
-    <string name="unfollow_saved_for_later">Saved on this TV. Kick didn\'t take the unfollow yet, so Sidekick will try again later.</string>
+    <string name="follow_saved_for_later">Saved on this TV. Kick didn\'t take the follow yet, so CouchChat will try again later.</string>
+    <string name="unfollow_saved_for_later">Saved on this TV. Kick didn\'t take the unfollow yet, so CouchChat will try again later.</string>
 
     <!-- ======== Test my connection ======== -->
     <!-- A window that checks each step a stream needs, one row per step, then says what's wrong in one sentence (the

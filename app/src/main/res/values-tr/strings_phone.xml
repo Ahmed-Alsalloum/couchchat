@@ -9,7 +9,7 @@
     <string name="phone_page_offline">TV\'ye ulaşılamıyor. Telefonun aynı Wi-Fi ağında mı?</string>
 
     <!-- ======== Signing in ======== -->
-    <string name="pairing_page_title">Sidekick giriş</string>
+    <string name="pairing_page_title">CouchChat giriş</string>
     <string name="pairing_page_heading">TV\'de giriş yap</string>
     <string name="pairing_page_intro">Kick giriş bilgilerini buraya yaz, TV\'de giriş yapılsın.</string>
     <string name="pairing_page_code_heading">E-postana bak</string>
@@ -23,7 +23,7 @@
     <string name="pairing_page_verify">Doğrula</string>
     <string name="pairing_page_signed_in">Giriş yapıldı</string>
     <string name="pairing_page_signed_in_heading">Giriş yaptın</string>
-    <string name="pairing_page_note">Giriş bilgilerin bu sayfadan, ev ağın üzerinden doğrudan TV\'ye; TV\'den de kick.com adresine gider. Sidekick resmi olmayan bir uygulamadır, Kick ile bağlantılı değildir.</string>
+    <string name="pairing_page_note">Giriş bilgilerin bu sayfadan, ev ağın üzerinden doğrudan TV\'ye; TV\'den de kick.com adresine gider. CouchChat resmi olmayan bir uygulamadır, Kick ile bağlantılı değildir.</string>
     <string name="pairing_page_sending">TV\'ye gönderiliyor…</string>
     <string name="pairing_page_sending_code">Kod gönderiliyor…</string>
     <string name="pairing_page_working">TV, Kick ile iletişim kurarken biraz bekle.</string>
@@ -33,7 +33,7 @@
     <string name="pairing_page_offline">TV\'ye ulaşılamıyor. Telefonunun aynı Wi-Fi ağında olduğundan emin ol.</string>
 
     <!-- ======== Chat from your phone ======== -->
-    <string name="phone_chat_page_title">Sidekick sohbet</string>
+    <string name="phone_chat_page_title">CouchChat sohbet</string>
     <string name="phone_chat_page_hint">Mesaj gönder</string>
     <string name="phone_chat_page_send">Gönder</string>
     <string name="phone_chat_page_tab_channel">Kanal</string>
@@ -75,16 +75,16 @@
     <!-- ======== Back up and restore ======== -->
     <string name="backup_link_expired">Bu bağlantının süresi doldu. TV\'de Yedekle ve geri yükle ekranını tekrar aç.</string>
     <string name="backup_too_many_requests">Çok fazla istek. Biraz bekle.</string>
-    <string name="backup_not_a_backup">Bu bir Sidekick yedek dosyası değil.</string>
-    <string name="backup_page_title">Sidekick yedek</string>
+    <string name="backup_not_a_backup">Bu bir CouchChat yedek dosyası değil.</string>
+    <string name="backup_page_title">CouchChat yedek</string>
     <string name="backup_page_heading">Yedekle ve geri yükle</string>
-    <string name="backup_page_intro">Sidekick ayarların, favorilerin, izleme geçmişin ve geçmiş yayınlarda kaldığın yerler. Kick oturumun dahil değildir.</string>
+    <string name="backup_page_intro">CouchChat ayarların, favorilerin, izleme geçmişin ve geçmiş yayınlarda kaldığın yerler. Kick oturumun dahil değildir.</string>
     <string name="backup_page_save">Yedek kaydet</string>
     <string name="backup_page_save_about">Bu telefona bir dosya kaydeder.</string>
     <string name="backup_page_download">Yedeği indir</string>
     <string name="backup_page_restore">Geri yükle</string>
     <string name="backup_page_restore_about">Bir yedek dosyası seç. TV, herhangi bir şeyi değiştirmeden önce sorar.</string>
     <string name="backup_page_choose">Yedek dosyası seç</string>
-    <string name="backup_page_too_big">Bu dosya bir Sidekick yedeği olamayacak kadar büyük.</string>
+    <string name="backup_page_too_big">Bu dosya bir CouchChat yedeği olamayacak kadar büyük.</string>
     <string name="backup_page_sent">Gönderildi. Geri yüklemek için TV\'de onayla.</string>
 </resources>

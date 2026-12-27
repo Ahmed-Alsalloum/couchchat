@@ -21,8 +21,8 @@ class PairingServer(
     logo: ByteArray? = null,
 ) {
     private val page = PAGE.render(context, mapOf("LOGO" to
-        (logo?.let { "<img class=\"logo\" alt=\"Sidekick\" src=\"data:image/png;base64,${android.util.Base64.encodeToString(it, android.util.Base64.NO_WRAP)}\">" }
-            ?: "<div class=\"logo\">Sidekick</div>")))
+        (logo?.let { "<img class=\"logo\" alt=\"CouchChat\" src=\"data:image/png;base64,${android.util.Base64.encodeToString(it, android.util.Base64.NO_WRAP)}\">" }
+            ?: "<div class=\"logo\">CouchChat</div>")))
 
     val secret: String = ByteArray(12).also { SecureRandom().nextBytes(it) }
         .joinToString("") { "%02x".format(it) }
@@ -85,7 +85,7 @@ class PairingServer(
 <meta name="referrer" content="no-referrer">
 <title>{{title}}</title>
 <style>
-:root{--g:#53FC18;--bg:#0B0E0F;--s:#16191C;--s2:#24272C;--t:#EFEFF1;--t2:#A9ADB4;--t3:#71767E;--e:#3A3E45}
+:root{--g:#CE1B40;--bg:#000;--s:#16191C;--s2:#24272C;--t:#EFEFF1;--t2:#A9ADB4;--t3:#71767E;--e:#3A3E45}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:28px 20px}
 .wrap{max-width:420px;margin:0 auto}.logo{display:block;color:var(--g);font-weight:900;font-size:34px;letter-spacing:.5px}img.logo{height:52px;width:auto}
 h1{font-size:22px;margin:18px 0 4px}p{color:var(--t2);margin:0 0 20px}
@@ -121,7 +121,7 @@ h1{font-size:22px;margin:18px 0 4px}p{color:var(--t2);margin:0 0 20px}
 .fold-in{min-height:0;overflow:hidden;transition:opacity .42s ease .16s,transform .6s cubic-bezier(.22,1,.36,1) .16s,filter .42s ease .16s}
 .pay:not([data-phase=idle]) .fold{grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.22,1,.36,1)}
 .pay:not([data-phase=idle]) .fold-in{opacity:0;transform:translateY(18px) scale(.86);filter:blur(4px);transition:opacity .22s,transform .42s cubic-bezier(.22,1,.36,1),filter .22s}
-.go{position:relative;display:block;width:100%;height:52px;margin:26px auto 0;padding:0;border:0;border-radius:999px;background:var(--g);color:#000;font:inherit;font-weight:800;font-size:17px;overflow:hidden;cursor:pointer;transition:width .6s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1);-webkit-tap-highlight-color:transparent}
+.go{position:relative;display:block;width:100%;height:52px;margin:26px auto 0;padding:0;border:0;border-radius:999px;background:var(--g);color:#fff;font:inherit;font-weight:800;font-size:17px;overflow:hidden;cursor:pointer;transition:width .6s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1);-webkit-tap-highlight-color:transparent}
 .go:active{transform:scale(.96)}
 .pay[data-phase=busy] .go{width:104px;cursor:progress}
 .pay[data-phase=done] .go{transition:width .6s cubic-bezier(.24,1.34,.38,1)}

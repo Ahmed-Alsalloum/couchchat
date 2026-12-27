@@ -51,6 +51,11 @@ class LoginActivity : FragmentActivity() {
     private var pendingLogin: Pair<String, String>? = null
     private var formReady = false
     private var workingSince = 0L
+    /** Where sign-in has got to; the phone page shows the same (see [setStatus]). */
+    private var state = "loading"
+    /** The login was typed on the TV, so a verification code is asked for here too. */
+    private var typedHere = false
+    private var typing: android.app.Dialog? = null
 
     companion object {
         private const val OPEN_LOGIN_JS = """
@@ -148,6 +153,11 @@ class LoginActivity : FragmentActivity() {
                 else -> showWeb(false)
             }
         }
+        findViewById<TextView>(R.id.typeHere).apply {
+            setOnClickListener { if (state == "code") typeCode() else typeLogin() }
+            requestFocus()
+        }
+        findViewById<TextView>(R.id.openKick).setOnClickListener { showWeb(true) }
         startPairing()
         web.loadUrl("https://kick.com/")
         ui.postDelayed(poll, 1500)
@@ -155,6 +165,7 @@ class LoginActivity : FragmentActivity() {
 
     override fun onDestroy() {
         ui.removeCallbacksAndMessages(null)
+        typing?.dismiss()
         server?.stop()
         web.destroy()
         super.onDestroy()
@@ -187,10 +198,64 @@ class LoginActivity : FragmentActivity() {
 
     /** Updates both the phone page and the TV's status line. */
     private fun setStatus(state: String, message: String) {
+        this.state = state
         server?.status = JSONObject().put("state", state).put("message", message)
         statusText.text = message
-        statusText.setTextColor(getColor(if (state == "error") R.color.live_red else R.color.kick_green))
+        statusText.setTextColor(getColor(if (state == "error") R.color.error_text else R.color.ok_green))
     }
+
+    // region typing on the TV
+
+    private fun typeLogin() = type(getString(R.string.tv_login_title), code = false) { user, password ->
+        typedHere = true
+        onPhoneCredentials(user, password)
+    }
+
+    private fun typeCode() = type(getString(R.string.tv_login_code_title), code = true) { code, _ -> onPhoneCode(code) }
+
+    /** A small form at the top of the screen, clear of the TV's keyboard. [onDone] gets what was typed. */
+    @SuppressLint("InflateParams") // a dialog's content: it has no parent yet
+    private fun type(title: String, code: Boolean, onDone: (String, String) -> Unit) {
+        typing?.dismiss()
+        val root = layoutInflater.inflate(R.layout.dialog_tv_login, null)
+        val user = root.findViewById<android.widget.EditText>(R.id.loginUser)
+        val password = root.findViewById<android.widget.EditText>(R.id.loginPassword)
+        val dialog = androidx.activity.ComponentDialog(this, R.style.KickSheet)
+        root.findViewById<TextView>(R.id.loginDialogTitle).text = title
+        if (code) {
+            user.setHint(R.string.tv_login_code)
+            user.inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            user.imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE or android.view.inputmethod.EditorInfo.IME_FLAG_NO_FULLSCREEN
+            password.visibility = android.view.View.GONE
+        }
+        fun submit() {
+            val u = user.text.toString().trim()
+            val p = password.text.toString()
+            when {
+                u.isEmpty() -> user.requestFocus()
+                !code && p.isEmpty() -> password.requestFocus()
+                else -> { dialog.dismiss(); onDone(u, p) }
+            }
+        }
+        for (field in listOf(user, password)) field.setOnEditorActionListener { _, action, _ ->
+            if (action == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) { submit(); true } else false
+        }
+        root.findViewById<TextView>(R.id.loginSubmit).setOnClickListener { submit() }
+        dialog.setContentView(root)
+        dialog.window?.apply {
+            setLayout(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT)
+            setGravity(android.view.Gravity.TOP)
+            // A password is on screen: keep it out of screenshots and recordings.
+            addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+            setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING or
+                android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
+        }
+        typing = dialog
+        dialog.show()
+        user.requestFocus()
+    }
+
+    // endregion
 
     private fun onPhoneCredentials(user: String, password: String) {
         pendingLogin = user to password
@@ -272,11 +337,12 @@ class LoginActivity : FragmentActivity() {
         if (signedIn) return
         web.evaluateJavascript(PROBE_JS) { raw ->
             val json = runCatching { JSONObject(JSONObject("{\"v\":$raw}").getString("v")) }.getOrNull() ?: return@evaluateJavascript
-            val state = server?.status?.optString("state")
             val error = json.optString("error")
             when {
                 json.optBoolean("code") -> if (state != "code" || System.currentTimeMillis() - workingSince > 4000) {
-                    setStatus("code", getString(R.string.login_enter_code))
+                    val first = state != "code"
+                    setStatus("code", getString(if (typedHere) R.string.tv_login_code_sent else R.string.login_enter_code))
+                    if (first && typedHere && !webShown) typeCode()
                 }
                 state == "working" && error.isNotBlank() -> setStatus("error", error)
                 json.optBoolean("form") -> {
@@ -299,7 +365,7 @@ class LoginActivity : FragmentActivity() {
         webShown = show
         pairPanel.visibility = if (show) android.view.View.GONE else android.view.View.VISIBLE
         cursor.visibility = if (show) android.view.View.VISIBLE else android.view.View.INVISIBLE
-        if (show) web.requestFocus()
+        if (show) web.requestFocus() else findViewById<android.view.View>(R.id.typeHere).requestFocus()
     }
 
     /** Waits for the login form to show up, then parks the pointer on its first field. */

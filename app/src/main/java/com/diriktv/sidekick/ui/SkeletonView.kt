@@ -33,7 +33,7 @@ class SkeletonView(
     private val r = RectF()
     private val still = context.motionOff()
     private val born = SystemClock.uptimeMillis()
-    private val corner = context.dp(10).toFloat()
+    private val corner = context.dp(1).toFloat()
 
     override fun setVisibility(visibility: Int) {
         if (visibility == VISIBLE) {
@@ -84,7 +84,7 @@ class SkeletonView(
         box(canvas, pad, y, w - pad, y + heroH, context.dp(22).toFloat())
         y += heroH + context.dp(34)
         val cardW = context.dp(200).toFloat()
-        val gap = context.dp(10).toFloat()
+        val gap = context.dp(1).toFloat()
         repeat(2) {
             box(canvas, pad, y, pad + context.dp(150), y + context.dp(16), context.dp(8).toFloat())
             y += context.dp(30)
@@ -101,7 +101,7 @@ class SkeletonView(
 
     private fun drawGrid(canvas: Canvas, w: Float, h: Float) {
         val pad = context.dp(29).toFloat()
-        val gap = context.dp(10).toFloat()
+        val gap = context.dp(1).toFloat()
         val cardW = (w - pad * 2 - gap * (columns - 1)) / columns
         val cardH = cardW * ratio
         var y = context.dp(30).toFloat()

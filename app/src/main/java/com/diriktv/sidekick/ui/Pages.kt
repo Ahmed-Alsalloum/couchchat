@@ -797,6 +797,11 @@ class SettingsPage(private val act: FragmentActivity, private val onChanged: () 
                         }
                     }
                 },
+                Setting(act, R.string.settings_home_banner, R.string.settings_home_banner_about, R.drawable.ic_preview,
+                    { onOff(prefs.homeBanner) }, toggle = { prefs.homeBanner }) {
+                    prefs.homeBanner = !prefs.homeBanner
+                    view.postDelayed({ act.recreate() }, 300)
+                },
                 Setting(act, R.string.settings_start_page, R.string.settings_start_page_about, R.drawable.ic_startup,
                     { act.getString(START_PAGES.getOrElse(prefs.startPage) { R.string.nav_home }) }) {
                     choose(R.string.settings_start_page, R.string.settings_start_page_ask, START_PAGES.map { act.getString(it) }, selected = prefs.startPage) {
@@ -1171,7 +1176,7 @@ class SettingsPage(private val act: FragmentActivity, private val onChanged: () 
     }
 
     private fun aboutMenu() {
-        sheet.show(OptionSheet.Page("Sidekick ${com.diriktv.sidekick.BuildConfig.VERSION_NAME}", eyebrow = act.getString(R.string.about),
+        sheet.show(OptionSheet.Page("CouchChat ${com.diriktv.sidekick.BuildConfig.VERSION_NAME}", eyebrow = act.getString(R.string.about),
             subtitle = act.getString(R.string.about_subtitle)) {
             listOf(
                 OptionSheet.Item(act.getString(R.string.about_unofficial), icon = R.drawable.ic_info,

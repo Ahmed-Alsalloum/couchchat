@@ -60,7 +60,7 @@
                 android:layout_marginTop="12dp"
                 android:fontFamily="sans-serif-medium"
                 android:text="@string/phone_chat_signed_out"
-                android:textColor="@color/kick_green"
+                android:textColor="@color/kick_green_dim"
                 android:textSize="14sp"
                 android:visibility="gone" />
 

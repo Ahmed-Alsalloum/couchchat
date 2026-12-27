@@ -135,7 +135,7 @@ object FeedbackPhone {
 <meta name="referrer" content="no-referrer">
 <title>{{title}}</title>
 <style>
-:root{--g:#53FC18;--bg:#0B0E0F;--s:#16191C;--t:#EFEFF1;--t2:#A9ADB4;--e:#3A3E45}
+:root{--g:#CE1B40;--bg:#000;--s:#16191C;--t:#EFEFF1;--t2:#A9ADB4;--e:#3A3E45}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px 20px}
 h1{font-size:22px;margin:0 0 6px}p{color:var(--t2);margin:0 0 18px}
@@ -144,7 +144,7 @@ textarea{min-height:170px;resize:vertical}textarea:focus,input:focus{border-colo
 .card{background:var(--s);border-radius:16px;padding:14px 18px;margin-bottom:12px;font-size:14px;color:var(--t2)}
 label.c{display:flex;gap:10px;align-items:center;color:var(--t);font-size:16px}label.c input{width:20px;height:20px;accent-color:var(--g);flex:none}
 summary{margin-top:8px;cursor:pointer}pre{white-space:pre-wrap;word-break:break-word;font-size:12px;margin:8px 0 0}
-button{display:block;width:100%;height:50px;border:0;border-radius:25px;background:var(--g);color:#000;font:inherit;font-weight:800;margin-top:18px}
+button{display:block;width:100%;height:50px;border:0;border-radius:25px;background:var(--g);color:#fff;font:inherit;font-weight:800;margin-top:18px}
 button:disabled{opacity:.5}#msg{margin-top:12px;color:var(--t2)}#msg.err{color:#ff8a8a}.hide{display:none}
 </style></head><body>
 <div id="done" class="hide"><h1>{{sent}}</h1><p>{{sent_about}}</p></div>

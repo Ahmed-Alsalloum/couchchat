@@ -230,7 +230,7 @@
     <string name="settings_start_page">Start-up page</string>
     <string name="settings_start_page_about">Where the app opens</string>
     <!-- Above its choices. -->
-    <string name="settings_start_page_ask">The page Sidekick opens on.</string>
+    <string name="settings_start_page_ask">The page CouchChat opens on.</string>
     <string name="settings_stream_language">Stream language</string>
     <string name="settings_stream_language_about">Filters the rows on Home</string>
     <!-- Above its choices. -->
@@ -290,10 +290,10 @@
     <!-- ======== Settings: App ======== -->
 
     <!-- Opens a page about the app. -->
-    <string name="settings_about">About Sidekick</string>
+    <string name="settings_about">About CouchChat</string>
     <string name="settings_about_about">Unofficial app • not affiliated with Kick • privacy &amp; license</string>
     <string name="settings_check_updates">Check for updates</string>
-    <string name="settings_check_updates_about">Updates come from <xliff:g id="address" example="github.com/DIRIKtv/sidekick">%1$s</xliff:g></string>
+    <string name="settings_check_updates_about">Updates come from <xliff:g id="address" example="github.com/Ahmed-Alsalloum/couchchat">%1$s</xliff:g></string>
     <string name="settings_auto_updates">Automatic updates</string>
     <string name="settings_auto_updates_about">When to look for a new version and offer it</string>
     <!-- Above its choices. -->
@@ -343,12 +343,12 @@
 
     <!-- At the bottom of the App page. %1$s is the app's version number. OK, ☰, ◀ ▶ and ▲ ▼ are buttons on the remote;
          keep the symbols and the line breaks (\n). -->
-    <string name="settings_app_tips">Sidekick <xliff:g id="version" example="1.12.0">%1$s</xliff:g> • an unofficial app for Kick, not affiliated with Kick\nTips: hold OK (or press ☰) on a stream to open its channel.\nIn the player: ◀ ▶ seek (hold to speed up), ▲ ▼ show controls, ☰ opens settings (multi-view, sleep timer).</string>
+    <string name="settings_app_tips">CouchChat <xliff:g id="version" example="1.12.0">%1$s</xliff:g> • an unofficial app for Kick, not affiliated with Kick\nTips: hold OK (or press ☰) on a stream to open its channel.\nIn the player: ◀ ▶ seek (hold to speed up), ▲ ▼ show controls, ☰ opens settings (multi-view, sleep timer).</string>
 
-    <!-- "About Sidekick" page. -->
+    <!-- "About CouchChat" page. -->
     <string name="about_subtitle">A free, open-source TV app for watching Kick.</string>
     <string name="about_unofficial">Not affiliated with Kick</string>
-    <string name="about_unofficial_about">Sidekick is an unofficial app. It isn\'t made, endorsed or supported by Kick. \"Kick\" is a trademark of its owner. It uses Kick\'s public website, which can change at any time.</string>
+    <string name="about_unofficial_about">CouchChat is an unofficial app. It isn\'t made, endorsed or supported by Kick. \"Kick\" is a trademark of its owner. It uses Kick\'s public website, which can change at any time.</string>
     <string name="about_privacy">Privacy</string>
     <string name="about_privacy_about">No accounts, ads or tracking. Your Kick sign-in stays on this TV, encrypted, and is only sent to Kick. Settings and watch history never leave the device.</string>
     <string name="about_privacy_about_reports">No accounts, ads or tracking. Your Kick sign-in stays on this TV, encrypted, and is only sent to Kick. Settings and watch history never leave the device. Problem reports are only sent if you turn them on in Settings → Feedback, and what you write there only when you press Send.</string>

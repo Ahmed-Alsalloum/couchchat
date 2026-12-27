@@ -41,6 +41,7 @@ class HomePage(private val act: FragmentActivity) : MainPage {
     private companion object {
         /** Rows loaded straight away; the others wait until they're about to be seen. */
         const val EAGER_ROWS = 4
+        const val FOLLOWS = "follows"
         /** A row that failed to load tries again at most this often as it scrolls into view. */
         const val ROW_RETRY_MS = 15_000L
         /** While Home stays on screen, its live cards are brought up to date this often… */
@@ -72,14 +73,18 @@ class HomePage(private val act: FragmentActivity) : MainPage {
     /** Settings → Browsing → Card size. */
     private val cardWidth = act.dp(listOf(168, 200, 240)[prefs.cardSize.coerceIn(0, 2)])
     /** Rows get a fixed height; wrap_content made them re-measure (and rebind) on every image load. */
-    private val rowListHeight: Int by lazy {
+    private val rowListHeight: Int by lazy { rowHeight(cardWidth) }
+    private val bigRowHeight: Int by lazy { rowHeight(bigWidth) }
+
+    private fun rowHeight(width: Int): Int {
         val probe = FrameLayout(act).inflate(R.layout.item_stream_card)
         val lp = probe.layoutParams as ViewGroup.MarginLayoutParams
         probe.measure(
-            View.MeasureSpec.makeMeasureSpec(cardWidth, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
             View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
         )
-        probe.measuredHeight + lp.topMargin + lp.bottomMargin + act.dp(16)
+        // The extra leaves room for titles in scripts with taller letters (Arabic, Japanese).
+        return probe.measuredHeight + lp.topMargin + lp.bottomMargin + act.dp(16 + 8)
     }
     /** The round channel cards (Recently watched) are taller than a stream card: avatar plus two lines. */
     private val circleRowHeight: Int by lazy {
@@ -92,6 +97,11 @@ class HomePage(private val act: FragmentActivity) : MainPage {
         // Room for the focus zoom too.
         probe.measuredHeight + lp.topMargin + lp.bottomMargin + act.dp(20)
     }
+
+    /** The featured banner is on (Settings → Browsing). Read once, like the card size. */
+    private val banner = prefs.homeBanner
+    /** The first row of streams, when there's no banner, has bigger cards. */
+    private val bigWidth = cardWidth * 7 / 5
 
     // Hero state
     private var heroItems: List<LiveStream> = emptyList()
@@ -113,6 +123,8 @@ class HomePage(private val act: FragmentActivity) : MainPage {
         val local: Boolean = false,
         /** Round channel cards rather than stream cards. */
         val circles: Boolean = false,
+        /** Bigger cards: the row Home opens on. */
+        val big: Boolean = false,
         val loader: suspend (String?) -> Page<GridItem>,
     ) {
         var cursor: String? = null
@@ -124,7 +136,7 @@ class HomePage(private val act: FragmentActivity) : MainPage {
         /** The card that last had focus, so coming back to the row lands on it. */
         var focusPos = 0
         val adapter = GridAdapter(
-            cardWidthPx = cardWidth,
+            cardWidthPx = if (big) bigWidth else cardWidth,
             onClick = { Nav.onCardClick(act, it) },
             onLongClick = { Nav.onCardLongClick(act, it) },
             onNearEnd = { loadMore() },
@@ -161,7 +173,7 @@ class HomePage(private val act: FragmentActivity) : MainPage {
         }
     }
 
-    private val heroOffset get() = if (heroItems.isNotEmpty()) 1 else 0
+    private val heroOffset get() = if (banner && heroItems.isNotEmpty()) 1 else 0
 
     private val rowAdapter = object : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
         init {
@@ -207,7 +219,7 @@ class HomePage(private val act: FragmentActivity) : MainPage {
             holder.itemView.visibility = if (row.empty) View.INVISIBLE else View.VISIBLE
             holder.itemView.findViewById<TextView>(R.id.rowTitle).text = row.title
             val rv = holder.itemView.findViewById<RecyclerView>(R.id.rowList)
-            val height = if (row.circles) circleRowHeight else rowListHeight
+            val height = if (row.circles) circleRowHeight else if (row.big) bigRowHeight else rowListHeight
             if (rv.layoutParams.height != height) rv.layoutParams = rv.layoutParams.apply { this.height = height }
             rv.adapter = row.adapter
             rv.layoutManager?.onRestoreInstanceState(row.scrollState)
@@ -287,9 +299,10 @@ class HomePage(private val act: FragmentActivity) : MainPage {
         heroItems = snap.hero.filterNot { prefs.isHiddenCategory(it.category) }
         val lang = prefs.language.ifEmpty { null }
         loadedHistory = historyStamp()
-        rows += historyRows()
+        followsRow()?.let { rows += it }
         val top = snap.top.filterNot { prefs.isHiddenCategory(it.category) }
-        if (top.isNotEmpty()) rows += Row("top", topTitle(lang)) { Page(top.map { GridItem.Stream(it) }, null) }
+        if (top.isNotEmpty()) rows += Row("top", topTitle(lang), big = !banner && !heroFromFollows) { Page(top.map { GridItem.Stream(it) }, null) }
+        rows.addAll(historyIndex(), historyRows())
         rows.forEach { it.loadMore() }
         rowAdapter.notifyItemRangeInserted(0, rows.size + heroOffset)
         progress.setVisible(false)
@@ -345,7 +358,7 @@ class HomePage(private val act: FragmentActivity) : MainPage {
         // pixels as a faint light rim. So they're drawn as one layer, and the hero itself paints
         // nothing: it only supplies the rounded shape for the clip and the focus glow.
         v.findViewById<View>(R.id.heroArt).setLayerType(View.LAYER_TYPE_HARDWARE, null)
-        val radius = act.dp(16).toFloat()
+        val radius = act.dp(2).toFloat()
         hero.outlineProvider = object : ViewOutlineProvider() {
             override fun getOutline(view: View, outline: Outline) =
                 outline.setRoundRect(0, 0, view.width, view.height, radius)
@@ -487,6 +500,16 @@ class HomePage(private val act: FragmentActivity) : MainPage {
         }
     }
 
+    /** Live followed channels, the first thing on Home (the banner shows them when it's on). */
+    private fun followsRow(): Row? {
+        if (banner || !heroFromFollows || heroItems.isEmpty()) return null
+        var first: List<LiveStream>? = heroItems
+        return Row(FOLLOWS, act.getString(R.string.following), big = true) {
+            val live = first.also { first = null } ?: Follows.liveNow(act)
+            Page(live.map { GridItem.Stream(it) }, null)
+        }
+    }
+
     private fun historyRows(): List<Row> = buildList {
         val cont = continueWatching()
         if (cont.isNotEmpty()) add(Row("continue", act.getString(R.string.home_continue_watching), local = true) { Page(cont, null) })
@@ -494,13 +517,15 @@ class HomePage(private val act: FragmentActivity) : MainPage {
         if (recent.isNotEmpty()) add(Row("recent", act.getString(R.string.home_recently_watched), local = true, circles = true) { Page(recent, null) })
     }
 
+    /** The history rows come right under the big first row, or first of all when the banner is on. */
+    private fun historyIndex() = if (!banner && rows.isNotEmpty()) 1 else 0
+
     /** After watching something, update just the history rows instead of reloading Home. */
     private fun refreshHistoryRows() {
         loadedHistory = historyStamp()
         val keepFocus = list.hasFocus()
-        val firstNetwork = rows.indexOfFirst { !it.local }.let { if (it < 0) rows.size else it }
-        repeat(firstNetwork) { rows.removeAt(0) }
-        rows.addAll(0, historyRows())
+        rows.removeAll { it.local }
+        rows.addAll(historyIndex(), historyRows())
         rows.filter { it.local }.forEach { it.loadMore() }
         @Suppress("NotifyDataSetChanged") // the history rows at the top were replaced wholesale
         rowAdapter.notifyDataSetChanged()
@@ -546,11 +571,11 @@ class HomePage(private val act: FragmentActivity) : MainPage {
 
                 val newRows = mutableListOf<Row>()
                 loadedHistory = historyStamp()
-                newRows += historyRows()
+                followsRow()?.let { newRows += it }
                 saveSnapshot(heroItems, heroFromFollows, top?.items.orEmpty())
                 // The first page is already here; later asks (more cards, an in-place refresh) go to Kick.
                 var firstTop = top
-                newRows += Row("top", topTitle(lang)) { cursor ->
+                newRows += Row("top", topTitle(lang), big = !banner && !heroFromFollows) { cursor ->
                     val ready = if (cursor == null) firstTop.also { firstTop = null } else null
                     (ready ?: KickApi.livestreams(cursor = cursor, language = lang)).asCards()
                 }
@@ -567,6 +592,7 @@ class HomePage(private val act: FragmentActivity) : MainPage {
 
                 rows.clear()
                 rows += newRows
+                rows.addAll(historyIndex(), historyRows())
                 @Suppress("NotifyDataSetChanged") // every row is new
                 rowAdapter.notifyDataSetChanged()
                 // Only the rows near the top load now; the rest load as they scroll into view.

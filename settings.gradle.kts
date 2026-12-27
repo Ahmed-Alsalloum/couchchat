@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Sidekick"
+rootProject.name = "CouchChat"
 include(":app")

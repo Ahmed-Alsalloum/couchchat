@@ -109,7 +109,7 @@ class ConnectionTestDialog private constructor(private val act: FragmentActivity
             val passed = state == ConnectionTest.State.PASSED
             visibility = if (passed || state == ConnectionTest.State.FAILED) View.VISIBLE else View.INVISIBLE
             setImageResource(if (passed) R.drawable.ic_check else R.drawable.ic_close)
-            imageTintList = ColorStateList.valueOf(act.getColor(if (passed) R.color.kick_green else R.color.live_red))
+            imageTintList = ColorStateList.valueOf(act.getColor(if (passed) R.color.ok_green else R.color.live_red))
         }
     }
 

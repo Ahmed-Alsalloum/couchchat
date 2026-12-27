@@ -28,7 +28,7 @@ class NavIndicator @JvmOverloads constructor(context: Context, attrs: AttributeS
     private val rect = RectF()
     private val focusedColor = context.getColor(R.color.kick_green)
     private val restingColor = context.getColor(R.color.glass)
-    private val radius = context.dp(10).toFloat()
+    private val radius = context.dp(2).toFloat()
     private val argb = ArgbEvaluator()
 
     private var top = -1f
@@ -40,6 +40,8 @@ class NavIndicator @JvmOverloads constructor(context: Context, attrs: AttributeS
 
     /** Moves to [item] (a sibling of this view's sibling list, laid out in the same parent). */
     fun moveTo(item: View, focused: Boolean, animate: Boolean = true) {
+        // The round search button lights up by itself.
+        visibility = if (item.id == R.id.navSearch) INVISIBLE else VISIBLE
         val toTop = item.top.toFloat()
         // Items may sit inside a padded list laid over this view: line up with them sideways too.
         val parent = item.parent as? View

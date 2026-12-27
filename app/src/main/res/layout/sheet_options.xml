@@ -24,7 +24,7 @@
             android:layout_marginStart="12dp"
             android:fontFamily="sans-serif-medium"
             android:letterSpacing="@dimen/spacing_options"
-            android:textColor="@color/kick_green"
+            android:textColor="@color/kick_green_dim"
             android:textSize="11sp" />
 
         <TextView

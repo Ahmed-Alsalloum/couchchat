@@ -41,7 +41,7 @@ class MainActivity : FragmentActivity() {
             .map { findViewById(it) }
         content.leftExit = { navItems.getOrNull(active) }
         indicator = findViewById(R.id.navIndicator)
-        findViewById<View>(R.id.nav).background = SoftEdgeBackground(this)
+        findViewById<View>(R.id.nav).setBackgroundResource(R.color.surface)
 
         navItems.forEachIndexed { i, item ->
             item.setOnFocusChangeListener { _, has ->
@@ -150,28 +150,21 @@ class MainActivity : FragmentActivity() {
         }
     }
 
-    /** A green count on Drops while rewards are ready to claim. */
+    /** A count beside Drops while rewards are ready to claim. */
     private fun showDropsBadge() {
         val n = com.diriktv.sidekick.data.Drops.readyCount
-        val gift = getDrawable(R.drawable.ic_gift)!!.mutate()
-        val icon = if (n > 0) BadgedIcon(
-            gift, badgeCount(n), getColor(R.color.kick_green),
-            AppFonts.get(this, AppFonts.Weight.BOLD), textColor = 0xFF0B0E0F.toInt(),
-        ) else gift
-        navItems[4].setCompoundDrawablesRelativeWithIntrinsicBounds(icon, null, null, null)
+        navItems[4].text = counted(R.string.nav_drops, n)
         navItems[4].contentDescription = if (n > 0) resources.getQuantityString(R.plurals.nav_drops_ready, n, n) else getString(R.string.nav_drops)
     }
 
-    private fun badgeCount(n: Int) = if (n > 99) getString(R.string.nav_badge_many) else Fmt.number(n.toLong())
+    /** "Following (11)": a menu item with its count, or just its name when that's zero. */
+    private fun counted(label: Int, n: Int): String =
+        if (n > 0) "${getString(label)} (${if (n > 99) getString(R.string.nav_badge_many) else Fmt.number(n.toLong())})" else getString(label)
 
     /** A dot on Settings while a new version is waiting. */
     private fun showUpdateDot() {
-        val icon = getDrawable(R.drawable.ic_tune)!!.mutate()
         val waiting = com.diriktv.sidekick.data.Updater.available != null
-        navItems[5].setCompoundDrawablesRelativeWithIntrinsicBounds(
-            if (waiting) BadgedIcon(icon, "", getColor(R.color.kick_green), AppFonts.get(this, AppFonts.Weight.BOLD), dot = true) else icon,
-            null, null, null,
-        )
+        navItems[5].text = getString(R.string.nav_settings) + if (waiting) " •" else ""
     }
 
     private var curtain: LaunchCurtain? = null
@@ -267,7 +260,7 @@ class MainActivity : FragmentActivity() {
         val changes = com.diriktv.sidekick.data.ReleaseNotes.whatsNew(notes)
         prefs.whatsNewSeen = version
         if (changes.isEmpty() || isFinishing || !hasWindowFocus()) return false
-        OptionSheet(this).show(OptionSheet.Page(getString(R.string.whats_new), eyebrow = "Sidekick $version") {
+        OptionSheet(this).show(OptionSheet.Page(getString(R.string.whats_new), eyebrow = "CouchChat $version") {
             changes.take(30).map { c -> OptionSheet.Item(c.title, sub = c.detail) { it.dismiss() } }
         })
         return true
@@ -307,13 +300,10 @@ class MainActivity : FragmentActivity() {
         })
     }
 
-    /** A red count of live followed channels on the Following heart (nothing when none are). */
+    /** How many followed channels are live, beside Following (nothing when none are). */
     private fun showLiveCount() {
         val n = com.diriktv.sidekick.data.Follows.liveCount
-        val heart = getDrawable(R.drawable.ic_heart)!!.mutate()
-        val icon = if (n > 0) BadgedIcon(heart, badgeCount(n), getColor(R.color.live_red),
-            AppFonts.get(this, AppFonts.Weight.BOLD)) else heart
-        navItems[1].setCompoundDrawablesRelativeWithIntrinsicBounds(icon, null, null, null)
+        navItems[1].text = counted(R.string.following, n)
         navItems[1].contentDescription = if (n > 0) resources.getQuantityString(R.plurals.nav_following_live, n, n) else getString(R.string.following)
     }
 

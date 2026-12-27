@@ -20,7 +20,7 @@ class UpdateFlow(private val act: FragmentActivity, private val release: Updater
     private var error: UiText? = null
 
     fun show() {
-        sheet.show(OptionSheet.Page(act.getString(R.string.update_available), eyebrow = "Sidekick ${release.version}", subtitle = notes()) {
+        sheet.show(OptionSheet.Page(act.getString(R.string.update_available), eyebrow = "CouchChat ${release.version}", subtitle = notes()) {
             listOf(
                 OptionSheet.Item(act.getString(R.string.update_now), sub = sizeLabel(), icon = R.drawable.ic_download) { startDownload() },
                 OptionSheet.Item(act.getString(R.string.update_not_now), icon = R.drawable.ic_close) { it.dismiss() },

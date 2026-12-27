@@ -7,7 +7,7 @@ package com.diriktv.sidekick.player
  */
 object ReadableColor {
     /** The darkest backdrop names are drawn on (the chat panel; over the video it's darker still). */
-    const val CHAT_BACKGROUND = 0xFF0B0E0F.toInt()
+    const val CHAT_BACKGROUND = 0xFF101010.toInt()
     /** WCAG's contrast for ordinary text. */
     private const val MIN_CONTRAST = 4.5
 

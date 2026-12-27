@@ -454,7 +454,7 @@ internal class ChatController(private val act: PlayerActivity) {
                 textSize = 11f
                 letterSpacing = Fmt.spacing(act, 0.08f)
                 com.diriktv.sidekick.ui.AppFonts.get(act, com.diriktv.sidekick.ui.AppFonts.Weight.MEDIUM).let { typeface = it }
-                setTextColor(act.getColor(R.color.kick_green))
+                setTextColor(act.getColor(R.color.kick_green_dim))
             }
             pollView.addView(pollHead)
             pollView.addView(android.widget.TextView(act).apply {
@@ -591,7 +591,7 @@ internal class ChatController(private val act: PlayerActivity) {
         android.widget.TextView(act).apply {
             textSize = 13f
             com.diriktv.sidekick.ui.AppFonts.get(act, com.diriktv.sidekick.ui.AppFonts.Weight.BOLD).let { typeface = it }
-            setTextColor(0xFF000000.toInt())
+            setTextColor(0xFFFFFFFF.toInt())
             gravity = android.view.Gravity.CENTER
             background = android.graphics.drawable.GradientDrawable().apply {
                 setColor(act.getColor(R.color.kick_green)); cornerRadius = act.dp(16).toFloat()
@@ -832,7 +832,7 @@ private class PollBar(context: android.content.Context, private val label: Strin
         rect.set(0f, 0f, (w * share).coerceAtLeast(h), h)
         canvas.drawRoundRect(rect, r, r, fill)
         val y = h / 2 - (text.ascent() + text.descent()) / 2
-        text.color = if (highlight && share > 0.6f) 0xFF000000.toInt() else 0xFFF2F2F2.toInt()
+        text.color = 0xFFF2F2F2.toInt()
         val pctW = text.measureText(pct)
         val room = w - pctW - context.dp(26)
         // Shortened once per width, not on every frame.

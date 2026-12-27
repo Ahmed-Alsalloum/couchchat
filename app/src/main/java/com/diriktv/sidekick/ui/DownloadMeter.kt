@@ -41,7 +41,7 @@ class DownloadMeter @JvmOverloads constructor(context: Context, attrs: Attribute
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
         strokeJoin = Paint.Join.ROUND
-        color = 0xFF000000.toInt()
+        color = 0xFFFFFFFF.toInt()
     }
     private val rect = RectF()
     private val checkPath = Path()

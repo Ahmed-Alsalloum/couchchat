@@ -124,10 +124,10 @@
 
     <!-- ======== Shown when the app opens ======== -->
     <string name="whats_new">ما الجديد</string>
-    <string name="crash_title">أُغلق Sidekick بشكل غير متوقع</string>
+    <string name="crash_title">أُغلق CouchChat بشكل غير متوقع</string>
     <string name="crash_eyebrow">المرة السابقة</string>
     <string name="crash_send_automatically">إرسال التقارير القادمة تلقائيًا</string>
-    <string name="crash_send_automatically_about">من الآن فصاعدًا، تُرسل التفاصيل التقنية للأعطال وللبثوث التي يتعذّر تشغيلها إلى مطوّر Sidekick عبر Sentry. لا تتضمن أبدًا حسابك ولا القنوات المُشاهَدة ولا عمليات بحثك ولا الدردشة. يمكنك إيقاف ذلك من الإعدادات ← الملاحظات.</string>
+    <string name="crash_send_automatically_about">من الآن فصاعدًا، تُرسل التفاصيل التقنية للأعطال وللبثوث التي يتعذّر تشغيلها إلى مطوّر CouchChat عبر Sentry. لا تتضمن أبدًا حسابك ولا القنوات المُشاهَدة ولا عمليات بحثك ولا الدردشة. يمكنك إيقاف ذلك من الإعدادات ← الملاحظات.</string>
     <string name="crash_automatic_on">تقارير المشكلات مفعّلة. لا يزال بإمكانك الإبلاغ عن هذا العطل هنا.</string>
     <string name="crash_dont_report">عدم الإبلاغ</string>
 
@@ -226,8 +226,8 @@
     <!-- ======== Signing in ======== -->
     <string name="login_title">تسجيل الدخول بالهاتف</string>
     <string name="login_steps">"1.  توصيل الهاتف بشبكة Wi-Fi نفسها المتصل بها هذا التلفزيون\n2.  مسح الرمز بكاميرا الهاتف\n3.  كتابة بيانات دخول Kick على الهاتف"</string>
-    <string name="login_hint">"زر الرجوع للإلغاء  •  ☰ لتسجيل الدخول على التلفزيون بجهاز التحكم"</string>
-    <string name="login_unofficial">تطبيق Sidekick غير رسمي ولا يتبع Kick. لا تُرسل بيانات دخولك إلا إلى <xliff:g id="address">kick.com</xliff:g>.</string>
+    <string name="login_hint">"زر الرجوع للإلغاء"</string>
+    <string name="login_unofficial">تطبيق CouchChat غير رسمي ولا يتبع Kick. لا تُرسل بيانات دخولك إلا إلى <xliff:g id="address">kick.com</xliff:g>.</string>
     <string name="login_qr_description">رمز QR للمسح وتسجيل الدخول من الهاتف</string>
     <string name="login_no_network">لتسجيل الدخول بالهاتف، يجب أن يكون التلفزيون متصلًا بشبكة Wi-Fi أو Ethernet.</string>
     <string name="login_loading">جارٍ تحميل <xliff:g id="address">kick.com</xliff:g>…</string>
@@ -237,9 +237,9 @@
     <string name="login_enter_code">أرسل Kick رمز تحقق إلى بريدك الإلكتروني. يُرجى إدخاله على هاتفك.</string>
     <string name="login_checking_code">جارٍ التحقق من الرمز…</string>
     <string name="login_done">تم تسجيل الدخول باسم <xliff:g id="user" example="ann">%1$s</xliff:g>. لم يعد الهاتف مطلوبًا.</string>
-    <string name="login_wrong_page">التلفزيون ليس على صفحة تسجيل الدخول في <xliff:g id="address">kick.com</xliff:g>. يمكنك التحقق منها بزر ☰ ثم إعادة المحاولة.</string>
-    <string name="login_code_wrong_page">التلفزيون ليس على <xliff:g id="address">kick.com</xliff:g> الآن. يمكنك التحقق منه بزر ☰ ثم إعادة المحاولة.</string>
-    <string name="login_security_check">ربما يطلب Kick إجراء فحص أمني. يمكنك إكماله على التلفزيون بجهاز التحكم بعد الضغط على ☰.</string>
+    <string name="login_wrong_page">التلفزيون ليس على صفحة تسجيل الدخول في <xliff:g id="address">kick.com</xliff:g>. يمكنك التحقق منها بزر «افتح kick.com» ثم إعادة المحاولة.</string>
+    <string name="login_code_wrong_page">التلفزيون ليس على <xliff:g id="address">kick.com</xliff:g> الآن. يمكنك التحقق منه بزر «افتح kick.com» ثم إعادة المحاولة.</string>
+    <string name="login_security_check">ربما يطلب Kick إجراء فحص أمني. يمكنك إكماله على التلفزيون بجهاز التحكم بعد اختيار «افتح kick.com».</string>
 
     <!-- ======== Go-live alerts ======== -->
     <string name="alert_went_live">"●  بدأ البث للتو"</string>
@@ -365,18 +365,18 @@
     <string name="drops_streams_none">لا قنوات مؤهَّلة تبث الآن</string>
     <string name="drops_streams_none_about">يمكنك المحاولة لاحقًا أو استكشاف <xliff:g id="game" example="Rust">%1$s</xliff:g></string>
 
-    <!-- ======== Updating Sidekick ======== -->
+    <!-- ======== Updating CouchChat ======== -->
     <string name="update_schedule_open">عند كل فتح للتطبيق</string>
     <string name="update_schedule_daily">مرة يوميًا</string>
     <string name="update_schedule_off_about">فقط عند البحث عنها من الإعدادات</string>
-    <string name="update_error_not_github">هذا التحديث ليس من صفحة Sidekick على GitHub، لذا لم يُنزَّل.</string>
+    <string name="update_error_not_github">هذا التحديث ليس من صفحة CouchChat على GitHub، لذا لم يُنزَّل.</string>
     <string name="update_error_redirected">وُجِّه التنزيل إلى مكان غير GitHub، لذا أُوقف.</string>
     <string name="update_error_code">فشل التنزيل (%1$d)</string>
     <string name="update_error_empty">الملف المُنزَّل فارغ</string>
     <string name="update_error_other">فشل التنزيل</string>
     <string name="update_error_incomplete">الملف المُنزَّل ليس تطبيقًا كاملًا. يمكنك إعادة المحاولة.</string>
-    <string name="update_error_not_sidekick">الملف المُنزَّل ليس Sidekick، لذا لن يُثبَّت.</string>
-    <string name="update_error_signature">هذا التحديث غير موقَّع من مطوّر Sidekick، لذا لن يُثبَّت. يمكنك الحصول على Sidekick من <xliff:g id="address" example="github.com/DIRIKtv/sidekick">%1$s</xliff:g> بدلًا منه.</string>
+    <string name="update_error_not_sidekick">الملف المُنزَّل ليس CouchChat، لذا لن يُثبَّت.</string>
+    <string name="update_error_signature">هذا التحديث غير موقَّع من مطوّر CouchChat، لذا لن يُثبَّت. يمكنك الحصول على CouchChat من <xliff:g id="address" example="github.com/Ahmed-Alsalloum/couchchat">%1$s</xliff:g> بدلًا منه.</string>
     <string name="update_error_offline">توقف التنزيل. يُرجى التحقق من اتصال الإنترنت ثم إعادة المحاولة.</string>
 
     <string name="update_checking">جارٍ البحث عن تحديثات…</string>
@@ -385,7 +385,7 @@
     <string name="update_check_failed">تعذّر البحث عن تحديثات. لم يستجب GitHub. يمكنك إعادة المحاولة بعد بضع دقائق.</string>
 
     <string name="update_available">يتوفر تحديث</string>
-    <string name="update_no_notes">إصدار أحدث من Sidekick جاهز.</string>
+    <string name="update_no_notes">إصدار أحدث من CouchChat جاهز.</string>
     <string name="update_now">التحديث الآن</string>
     <string name="update_not_now">ليس الآن</string>
     <string name="update_skip">تخطي هذا الإصدار</string>
@@ -399,31 +399,31 @@
     <string name="update_long_wait">قد يستغرق هذا بعض الوقت</string>
     <string name="update_failed">لم يكتمل التنزيل</string>
     <string name="update_ready">جاهز للتثبيت</string>
-    <string name="update_downloaded">تم تنزيل Sidekick <xliff:g id="version" example="1.13.0">%1$s</xliff:g>.</string>
+    <string name="update_downloaded">تم تنزيل CouchChat <xliff:g id="version" example="1.13.0">%1$s</xliff:g>.</string>
     <string name="update_install_now">التثبيت الآن</string>
     <string name="update_install">تثبيت</string>
     <string name="update_allow">السماح بالتثبيت</string>
-    <string name="update_allow_about">بعد السماح لتطبيق Sidekick بتثبيت التحديثات، يأتي دور زر «تثبيت».</string>
-    <string name="update_allow_fire_tv">يلزم فتح الإعدادات ← My Fire TV ← خيارات المطوّر ← تثبيت التطبيقات غير المعروفة، ثم تفعيل Sidekick.</string>
+    <string name="update_allow_about">بعد السماح لتطبيق CouchChat بتثبيت التحديثات، يأتي دور زر «تثبيت».</string>
+    <string name="update_allow_fire_tv">يلزم فتح الإعدادات ← My Fire TV ← خيارات المطوّر ← تثبيت التطبيقات غير المعروفة، ثم تفعيل CouchChat.</string>
     <string name="update_installer_error">تعذّر فتح أداة التثبيت: <xliff:g id="message">%1$s</xliff:g></string>
 
     <!-- ======== What went wrong ======== -->
-    <string name="error_kick_blocked">رفض الفحص الأمني في Kick اتصال Sidekick مؤقتًا. عادةً ما يزول ذلك خلال بضع دقائق.</string>
+    <string name="error_kick_blocked">رفض الفحص الأمني في Kick اتصال CouchChat مؤقتًا. عادةً ما يزول ذلك خلال بضع دقائق.</string>
     <string name="error_kick_rate_limited">يحدّ Kick من عدد الطلبات الآن. يمكنك إعادة المحاولة بعد دقيقة.</string>
     <string name="error_sign_in_expired">انتهت صلاحية تسجيل دخولك إلى Kick. يمكنك تسجيل الدخول مجددًا من الإعدادات ← الحساب.</string>
     <string name="error_sign_in_expired_on_tv">انتهت صلاحية تسجيل دخولك إلى Kick. يمكنك تسجيل الدخول مجددًا على تلفزيونك (الإعدادات ← الحساب).</string>
     <string name="error_kick_not_found">لم يعثر Kick على ذلك. ربما تغيّر اسمه أو حُذف.</string>
     <string name="error_kick_server">يواجه Kick مشكلة الآن. يمكنك إعادة المحاولة بعد قليل.</string>
-    <string name="error_kick_unexpected">لم يستجب Kick بالشكل الذي يتوقعه Sidekick. يمكنك إعادة المحاولة بعد قليل.</string>
-    <string name="error_kick_offline">تعذّر على Sidekick الوصول إلى Kick. يُرجى التحقق من اتصال الإنترنت ثم إعادة المحاولة.</string>
+    <string name="error_kick_unexpected">لم يستجب Kick بالشكل الذي يتوقعه CouchChat. يمكنك إعادة المحاولة بعد قليل.</string>
+    <string name="error_kick_offline">تعذّر على CouchChat الوصول إلى Kick. يُرجى التحقق من اتصال الإنترنت ثم إعادة المحاولة.</string>
     <string name="error_kick_other">حدث خطأ أثناء الاتصال بـ Kick. يمكنك إعادة المحاولة بعد قليل.</string>
     <string name="error_no_connection">تعذّر الوصول إلى Kick. يُرجى التحقق من اتصال الإنترنت.</string>
     <string name="error_no_connection_tv">تعذّر الوصول إلى Kick. يُرجى التحقق من اتصال تلفزيونك بالإنترنت.</string>
     <string name="error_too_many_tries">محاولات كثيرة. يُرجى الانتظار قليلًا.</string>
 
     <string name="follow_saved_signed_out">تم الحفظ على هذا التلفزيون، لكن انتهت صلاحية تسجيل دخولك إلى Kick. لتحديث حسابك، يلزم تسجيل الدخول مجددًا.</string>
-    <string name="follow_saved_for_later">تم الحفظ على هذا التلفزيون. لم يقبل Kick المتابعة بعد، لذا سيعيد Sidekick المحاولة لاحقًا.</string>
-    <string name="unfollow_saved_for_later">تم الحفظ على هذا التلفزيون. لم يقبل Kick إلغاء المتابعة بعد، لذا سيعيد Sidekick المحاولة لاحقًا.</string>
+    <string name="follow_saved_for_later">تم الحفظ على هذا التلفزيون. لم يقبل Kick المتابعة بعد، لذا سيعيد CouchChat المحاولة لاحقًا.</string>
+    <string name="unfollow_saved_for_later">تم الحفظ على هذا التلفزيون. لم يقبل Kick إلغاء المتابعة بعد، لذا سيعيد CouchChat المحاولة لاحقًا.</string>
 
     <!-- ======== Test my connection ======== -->
     <string name="test_running">جارٍ اختبار اتصالك…</string>

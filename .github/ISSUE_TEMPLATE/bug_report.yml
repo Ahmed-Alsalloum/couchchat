@@ -13,8 +13,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: Sidekick version
-      description: Settings → About Sidekick
+      label: CouchChat version
+      description: Settings → About CouchChat
       placeholder: "1.3.0"
     validations:
       required: true

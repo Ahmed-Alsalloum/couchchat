@@ -53,6 +53,7 @@ internal class PlayerControls(private val act: PlayerActivity) {
     private val btnCaptions: ImageButton = act.findViewById(R.id.btnCaptions)
     val btnChat: ImageButton = act.findViewById(R.id.btnChat)
     val btnFollow: ImageButton = act.findViewById(R.id.btnFollow)
+    private val btnWrite: ImageButton = act.findViewById(R.id.btnWrite)
     private val btnPhone: ImageButton = act.findViewById(R.id.btnPhone)
     private val btnProfile: ImageButton = act.findViewById(R.id.btnProfile)
     private val btnQuality: TextView = act.findViewById(R.id.btnQuality)
@@ -95,6 +96,7 @@ internal class PlayerControls(private val act: PlayerActivity) {
             updateTooltip(btnChat)
         }
         btnFollow.setOnClickListener { act.toggleFollow() }
+        btnWrite.setOnClickListener { ChatComposer.show(act) }
         btnPhone.setOnClickListener { PhoneChatDialog.show(act) }
         btnQuality.setOnClickListener { act.menu.show(act.menu.qualityPage()) }
         btnProfile.setOnClickListener {
@@ -121,6 +123,7 @@ internal class PlayerControls(private val act: PlayerActivity) {
             btnCaptions to { "${act.getString(R.string.captions)} • ${act.menu.currentCaptionLabel()}" },
             btnChat to { act.getString(if (act.chat.wanted) R.string.tooltip_hide_chat else R.string.settings_show_chat) },
             btnFollow to { act.getString(if (Follows.isFollowing(act, act.slug)) R.string.unfollow else R.string.follow) },
+            btnWrite to { act.getString(R.string.composer_write) },
             btnPhone to { act.getString(R.string.phone_chat_title) },
             btnQuality to { "${act.getString(R.string.quality)} • $qualityLabel" },
             btnProfile to { act.channel?.let { act.getString(R.string.tooltip_go_to, it.username) } ?: act.getString(R.string.go_to_channel) },
@@ -138,7 +141,7 @@ internal class PlayerControls(private val act: PlayerActivity) {
         // The count is drawn by hand, so it follows the pill's dark-on-green focus colours itself.
         btnLive.setOnFocusChangeListener { view, has ->
             if (has) updateTooltip(view)
-            viewerCount.textColor = if (has) 0xFF000000.toInt() else act.getColor(R.color.text_primary)
+            viewerCount.textColor = if (has) 0xFFFFFFFF.toInt() else act.getColor(R.color.text_primary)
         }
     }
 
@@ -264,7 +267,7 @@ internal class PlayerControls(private val act: PlayerActivity) {
             shape = android.graphics.drawable.GradientDrawable.OVAL
             setColor(act.getColor(R.color.kick_green))
         }
-        val glyph = act.getDrawable(icon)!!.mutate().apply { setTint(0xFF0B0E0F.toInt()) }
+        val glyph = act.getDrawable(icon)!!.mutate().apply { setTint(0xFFFFFFFF.toInt()) }
         return android.graphics.drawable.LayerDrawable(arrayOf(disc, glyph)).apply {
             setLayerInset(1, act.dp(7), act.dp(7), act.dp(7), act.dp(7))
             setBounds(0, 0, size, size)
@@ -461,7 +464,7 @@ internal class PlayerControls(private val act: PlayerActivity) {
         val small = act.dp(if (on) 42 else 48)
         val gap = act.dp(if (on) 6 else 10)
         val actions = act.findViewById<View>(R.id.actions)
-        listOf(btnRewind, btnForward, btnChat, btnPhone, btnFollow, btnSettings, btnCaptions, btnProfile).forEach { b ->
+        listOf(btnRewind, btnForward, btnChat, btnWrite, btnPhone, btnFollow, btnSettings, btnCaptions, btnProfile).forEach { b ->
             b.layoutParams = (b.layoutParams as LinearLayout.LayoutParams).apply {
                 width = small; height = small
                 if (b.parent === actions) marginStart = gap
@@ -493,6 +496,8 @@ internal class PlayerControls(private val act: PlayerActivity) {
         val phone = !isVod && squeeze < 3
         if (!phone && btnPhone.hasFocus()) btnSettings.requestFocus()
         btnPhone.setVisible(phone)
+        if (isVod && btnWrite.hasFocus()) btnSettings.requestFocus()
+        btnWrite.setVisible(!isVod)
         updateFollowButton()
         updateProgress()
     }

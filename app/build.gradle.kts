@@ -18,15 +18,15 @@ val sentryDsn: String = Properties().apply {
     if (f.exists()) f.inputStream().use { load(it) }
 }.getProperty("sentry.dsn")?.trim() ?: providers.environmentVariable("SIDEKICK_SENTRY_DSN").orNull?.trim() ?: ""
 
-val appVersionName = "1.12.1"
-val appVersionCode = 11201
+val appVersionName = "1.0.0"
+val appVersionCode = 10000
 
 android {
     namespace = "com.diriktv.sidekick"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.diriktv.sidekick"
+        applicationId = "tv.couchchat.app"
         minSdk = 23
         targetSdk = 37
         versionCode = appVersionCode
@@ -126,12 +126,12 @@ dependencies {
 // The tests read the English text from the XML (see EnglishText.kt).
 tasks.withType<Test>().configureEach { inputs.dir("src/main/res/values") }
 
-// ./gradlew dist  ->  dist/Sidekick-<version>.apk, ready to sideload.
+// ./gradlew dist  ->  dist/CouchChat-<version>.apk, ready to sideload.
 tasks.register<Copy>("dist") {
     dependsOn("assembleRelease")
     from(layout.buildDirectory.file("outputs/apk/release/app-release.apk"))
     into(rootProject.layout.projectDirectory.dir("dist"))
-    rename { "Sidekick-$appVersionName.apk" }
+    rename { "CouchChat-$appVersionName.apk" }
     // Problem reports name their mapping by the id R8 wrote into the app (see ProblemReports.mappingUuid).
     val mapping = layout.buildDirectory.file("outputs/mapping/release/mapping.txt")
     val reports = sentryDsn.isNotEmpty()

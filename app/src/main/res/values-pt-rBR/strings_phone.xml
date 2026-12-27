@@ -11,7 +11,7 @@
 
     <!-- ======== Signing in ======== -->
 
-    <string name="pairing_page_title">Login do Sidekick</string>
+    <string name="pairing_page_title">Login do CouchChat</string>
     <string name="pairing_page_heading">Faça login na TV</string>
     <string name="pairing_page_intro">Digite seu login da Kick aqui e a TV entra na sua conta.</string>
     <string name="pairing_page_code_heading">Confira seu e-mail</string>
@@ -25,7 +25,7 @@
     <string name="pairing_page_verify">Verificar</string>
     <string name="pairing_page_signed_in">Login feito</string>
     <string name="pairing_page_signed_in_heading">Tudo certo, login feito</string>
-    <string name="pairing_page_note">Seu login vai direto desta página para a sua TV pela rede da sua casa, e da TV para kick.com. O Sidekick é um app não oficial, sem vínculo com a Kick.</string>
+    <string name="pairing_page_note">Seu login vai direto desta página para a sua TV pela rede da sua casa, e da TV para kick.com. O CouchChat é um app não oficial, sem vínculo com a Kick.</string>
     <string name="pairing_page_sending">Enviando para sua TV…</string>
     <string name="pairing_page_sending_code">Enviando o código…</string>
     <string name="pairing_page_working">Espere um pouco enquanto sua TV fala com a Kick.</string>
@@ -36,7 +36,7 @@
 
     <!-- ======== Chat from your phone ======== -->
 
-    <string name="phone_chat_page_title">Chat do Sidekick</string>
+    <string name="phone_chat_page_title">Chat do CouchChat</string>
     <string name="phone_chat_page_hint">Envie uma mensagem</string>
     <string name="phone_chat_page_send">Enviar</string>
     <string name="phone_chat_page_tab_channel">Canal</string>
@@ -80,16 +80,16 @@
 
     <string name="backup_link_expired">Este link expirou. Abra Backup e restauração na TV de novo.</string>
     <string name="backup_too_many_requests">Muitos pedidos. Espere um momento.</string>
-    <string name="backup_not_a_backup">Esse não é um arquivo de backup do Sidekick.</string>
-    <string name="backup_page_title">Backup do Sidekick</string>
+    <string name="backup_not_a_backup">Esse não é um arquivo de backup do CouchChat.</string>
+    <string name="backup_page_title">Backup do CouchChat</string>
     <string name="backup_page_heading">Backup e restauração</string>
-    <string name="backup_page_intro">Seus ajustes, favoritos e histórico do Sidekick, e onde você parou nas lives anteriores. Seu login da Kick não é incluído.</string>
+    <string name="backup_page_intro">Seus ajustes, favoritos e histórico do CouchChat, e onde você parou nas lives anteriores. Seu login da Kick não é incluído.</string>
     <string name="backup_page_save">Salvar um backup</string>
     <string name="backup_page_save_about">Guarda um arquivo neste celular.</string>
     <string name="backup_page_download">Baixar backup</string>
     <string name="backup_page_restore">Restaurar</string>
     <string name="backup_page_restore_about">Escolha um arquivo de backup. A TV pergunta antes de substituir qualquer coisa.</string>
     <string name="backup_page_choose">Escolher arquivo de backup</string>
-    <string name="backup_page_too_big">Esse arquivo é grande demais para ser um backup do Sidekick.</string>
+    <string name="backup_page_too_big">Esse arquivo é grande demais para ser um backup do CouchChat.</string>
     <string name="backup_page_sent">Enviado. Confirme na TV para restaurar.</string>
 </resources>

@@ -304,7 +304,7 @@ object PhoneChat {
     }
 
     /** A failed send, with chat's restrictions added when they're the likely reason. */
-    private fun explain(error: UiText): UiText {
+    fun explain(error: UiText): UiText {
         val m = modes
         val why = listOfNotNull(
             if (m.slowSeconds > 0) uiText(R.string.phone_chat_why_slow, m.slowSeconds) else null,
@@ -406,7 +406,7 @@ object PhoneChat {
 <meta name="referrer" content="no-referrer">
 <title>{{title}}</title>
 <style>
-:root{--g:#53FC18;--bg:#0B0E0F;--s:#16191C;--s2:#24272C;--t:#EFEFF1;--t2:#A9ADB4}
+:root{--g:#CE1B40;--bg:#000;--s:#16191C;--s2:#24272C;--t:#EFEFF1;--t2:#A9ADB4}
 *{box-sizing:border-box}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--t);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;flex-direction:column}
 header{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--s);border-bottom:1px solid #000}
@@ -430,16 +430,16 @@ header img{width:36px;height:36px;border-radius:50%;background:var(--s2);object-
 #qe button{flex:none;width:42px;height:42px;padding:5px;border:0;border-radius:10px;background:var(--s2);position:relative}
 #qe button img{width:100%;height:100%;object-fit:contain}
 #qe button.lock::after{content:'';position:absolute;right:3px;bottom:3px;width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 2px var(--s2)}
-#qe .tab{width:auto;padding:0 12px;color:var(--t2);font:600 13px system-ui;background:transparent}#qe .tab.on{color:#000;background:var(--g)}
+#qe .tab{width:auto;padding:0 12px;color:var(--t2);font:600 13px system-ui;background:transparent}#qe .tab.on{color:#fff;background:var(--g)}
 .note{margin:10px 16px;padding:10px 12px;border-radius:10px;background:var(--s2);color:var(--t2);font-size:14px}
 .err{background:#3a1416;color:#ff8a8a}
 form{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--s)}
 input{flex:1;min-width:0;height:46px;padding:0 14px;border:1px solid #3A3E45;border-radius:23px;background:var(--bg);color:var(--t);font:inherit;outline:none}
 input:focus{border-color:var(--g)}
-button{height:46px;padding:0 20px;border:0;border-radius:23px;background:var(--g);color:#000;font:inherit;font-weight:800}
+button{height:46px;padding:0 20px;border:0;border-radius:23px;background:var(--g);color:#fff;font:inherit;font-weight:800}
 button:disabled{opacity:.5}.hide{display:none!important}
 </style></head><body>
-<header><img id="av" alt=""><div><div class="who" id="who">Sidekick</div><div class="sub" id="sub">{{connecting}}</div></div></header>
+<header><img id="av" alt=""><div><div class="who" id="who">CouchChat</div><div class="sub" id="sub">{{connecting}}</div></div></header>
 <div id="log"></div>
 <div id="note" class="note hide"></div>
 <div id="pl" class="hide"></div>
@@ -460,7 +460,7 @@ function render(t){return t.split(/(\[emote:\d+:[^\]]*\])/).map(function(part){
  return part.split(/(\s+)/).map(function(w){return own(stv,w)?'<img alt="'+esc(w)+'" src="'+esc(stv[w])+'">':esc(w)}).join('')}).join('')}
 // Only the set's own names: "constructor" or "toString" in chat aren't emotes.
 function own(o,k){return Object.prototype.hasOwnProperty.call(o,k)&&typeof o[k]==='string'}
-function color(c){return /^#[0-9A-Fa-f]{6}$/.test(c||'')?c:'#53FC18'}
+function color(c){return /^#[0-9A-Fa-f]{6}$/.test(c||'')?c:'#E0667F'}
 function badges(b){return (b||[]).map(function(u){return '<img class="bd" alt="" src="'+esc(u)+'">'}).join('')}
 function loadEmotes(){fetch('/emotes?k='+k).then(function(r){return r.json()}).then(function(e){stv=e.seventv||{};kick=e.kick||[];bar()}).catch(function(){})}
 // The quick bar: the channel's emotes, Kick's global ones and 7TV. Tapping one puts :name: in the

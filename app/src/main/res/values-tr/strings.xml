@@ -95,10 +95,10 @@
 
     <!-- ======== Shown when the app opens ======== -->
     <string name="whats_new">Yenilikler</string>
-    <string name="crash_title">Sidekick beklenmedik şekilde kapandı</string>
+    <string name="crash_title">CouchChat beklenmedik şekilde kapandı</string>
     <string name="crash_eyebrow">Geçen sefer</string>
     <string name="crash_send_automatically">Sonraki raporları otomatik gönder</string>
-    <string name="crash_send_automatically_about">Bundan sonra çökmelerin ve oynatılamayan yayınların teknik ayrıntıları Sentry üzerinden Sidekick\'in geliştiricisine gider. Hesabın, izlediğin kanallar, aramaların ve sohbet asla dahil edilmez. Bunu Ayarlar → Geri bildirim bölümünden kapatabilirsin.</string>
+    <string name="crash_send_automatically_about">Bundan sonra çökmelerin ve oynatılamayan yayınların teknik ayrıntıları Sentry üzerinden CouchChat\'in geliştiricisine gider. Hesabın, izlediğin kanallar, aramaların ve sohbet asla dahil edilmez. Bunu Ayarlar → Geri bildirim bölümünden kapatabilirsin.</string>
     <string name="crash_automatic_on">Sorun raporları açık. Bu çökmeyi yine de buradan bildirebilirsin.</string>
     <string name="crash_dont_report">Bildirme</string>
 
@@ -196,8 +196,8 @@
     <!-- ======== Signing in ======== -->
     <string name="login_title">Telefonunla giriş yap</string>
     <string name="login_steps">"1.  Telefonunu bu TV ile aynı Wi-Fi ağına bağla\n2.  Kodu telefonunun kamerasıyla tara\n3.  Kick giriş bilgilerini telefonunda yaz"</string>
-    <string name="login_hint">"GERİ iptal eder  •  ☰ telefon yerine TV\'de kumandayla giriş yapar"</string>
-    <string name="login_unofficial">Sidekick resmi olmayan bir uygulamadır, Kick ile bağlantılı değildir. Giriş bilgilerin yalnızca <xliff:g id="address">kick.com</xliff:g> adresine gönderilir.</string>
+    <string name="login_hint">"GERİ iptal eder"</string>
+    <string name="login_unofficial">CouchChat resmi olmayan bir uygulamadır, Kick ile bağlantılı değildir. Giriş bilgilerin yalnızca <xliff:g id="address">kick.com</xliff:g> adresine gönderilir.</string>
     <string name="login_qr_description">QR kod: telefonunda giriş yapmak için tara</string>
     <string name="login_no_network">Telefonla giriş için TV\'nin Wi-Fi veya Ethernet ağına bağlı olması gerekir.</string>
     <string name="login_loading"><xliff:g id="address">kick.com</xliff:g> yükleniyor…</string>
@@ -207,9 +207,9 @@
     <string name="login_enter_code">Kick e-postana bir doğrulama kodu gönderdi. Kodu telefonunda gir.</string>
     <string name="login_checking_code">Kod kontrol ediliyor…</string>
     <string name="login_done"><xliff:g id="user" example="ann">%1$s</xliff:g> olarak giriş yapıldı. Telefonunu bırakabilirsin.</string>
-    <string name="login_wrong_page">TV\'de <xliff:g id="address">kick.com</xliff:g> giriş sayfası açık değil. Kontrol etmek için ☰ tuşuna bas, sonra tekrar dene.</string>
-    <string name="login_code_wrong_page">TV\'de şu an <xliff:g id="address">kick.com</xliff:g> açık değil. Kontrol etmek için ☰ tuşuna bas, sonra tekrar dene.</string>
-    <string name="login_security_check">Kick güvenlik kontrolü istiyor olabilir. TV\'de kumandayla tamamlamak için ☰ tuşuna bas.</string>
+    <string name="login_wrong_page">TV\'de <xliff:g id="address">kick.com</xliff:g> giriş sayfası açık değil. Kontrol etmek için “kick.com\'u aç” düğmesini seç, sonra tekrar dene.</string>
+    <string name="login_code_wrong_page">TV\'de şu an <xliff:g id="address">kick.com</xliff:g> açık değil. Kontrol etmek için “kick.com\'u aç” düğmesini seç, sonra tekrar dene.</string>
+    <string name="login_security_check">Kick güvenlik kontrolü istiyor olabilir. TV\'de kumandayla tamamlamak için “kick.com\'u aç” düğmesini seç.</string>
 
     <!-- ======== Go-live alerts ======== -->
     <string name="alert_went_live">"●  YAYINA BAŞLADI"</string>
@@ -307,25 +307,25 @@
     <string name="drops_streams_none">Şu an yayında uygun bir kanal yok</string>
     <string name="drops_streams_none_about">Daha sonra tekrar dene ya da <xliff:g id="game" example="Rust">%1$s</xliff:g> kategorisine göz at</string>
 
-    <!-- ======== Updating Sidekick ======== -->
+    <!-- ======== Updating CouchChat ======== -->
     <string name="update_schedule_open">Uygulama her açıldığında</string>
     <string name="update_schedule_daily">Günde bir kez</string>
     <string name="update_schedule_off_about">Yalnızca Ayarlar\'dan sen denetleyince</string>
-    <string name="update_error_not_github">Bu güncelleme Sidekick\'in GitHub sayfasından gelmiyor, bu yüzden indirilmedi.</string>
+    <string name="update_error_not_github">Bu güncelleme CouchChat\'in GitHub sayfasından gelmiyor, bu yüzden indirilmedi.</string>
     <string name="update_error_redirected">İndirme GitHub dışında bir yere yönlendirildi, bu yüzden durduruldu.</string>
     <string name="update_error_code">İndirilemedi (%1$d)</string>
     <string name="update_error_empty">İndirilen dosya boş</string>
     <string name="update_error_other">İndirilemedi</string>
     <string name="update_error_incomplete">İndirilen dosya eksik. Tekrar dene.</string>
-    <string name="update_error_not_sidekick">İndirilen dosya Sidekick değil, bu yüzden yüklenmeyecek.</string>
-    <string name="update_error_signature">Bu güncelleme Sidekick\'in geliştiricisi tarafından imzalanmamış, bu yüzden yüklenmeyecek. Sidekick\'i bunun yerine <xliff:g id="address" example="github.com/DIRIKtv/sidekick">%1$s</xliff:g> adresinden indir.</string>
+    <string name="update_error_not_sidekick">İndirilen dosya CouchChat değil, bu yüzden yüklenmeyecek.</string>
+    <string name="update_error_signature">Bu güncelleme CouchChat\'in geliştiricisi tarafından imzalanmamış, bu yüzden yüklenmeyecek. CouchChat\'i bunun yerine <xliff:g id="address" example="github.com/Ahmed-Alsalloum/couchchat">%1$s</xliff:g> adresinden indir.</string>
     <string name="update_error_offline">İndirme durdu. İnternet bağlantını kontrol edip tekrar dene.</string>
     <string name="update_checking">Güncellemeler denetleniyor…</string>
     <string name="update_latest">En son sürümü kullanıyorsun.</string>
     <string name="update_check_offline">Güncellemeler denetlenemedi. İnternet bağlantını kontrol edip tekrar dene.</string>
     <string name="update_check_failed">Güncellemeler denetlenemedi. GitHub yanıt vermedi. Birkaç dakika sonra tekrar dene.</string>
     <string name="update_available">Güncelleme var</string>
-    <string name="update_no_notes">Sidekick\'in yeni bir sürümü hazır.</string>
+    <string name="update_no_notes">CouchChat\'in yeni bir sürümü hazır.</string>
     <string name="update_now">Şimdi güncelle</string>
     <string name="update_not_now">Şimdi değil</string>
     <string name="update_skip">Bu sürümü atla</string>
@@ -338,30 +338,30 @@
     <string name="update_long_wait">bu biraz sürebilir</string>
     <string name="update_failed">İndirme tamamlanamadı</string>
     <string name="update_ready">Yüklenmeye hazır</string>
-    <string name="update_downloaded">Sidekick <xliff:g id="version" example="1.13.0">%1$s</xliff:g> indirildi.</string>
+    <string name="update_downloaded">CouchChat <xliff:g id="version" example="1.13.0">%1$s</xliff:g> indirildi.</string>
     <string name="update_install_now">Şimdi yükle</string>
     <string name="update_install">Yükle</string>
     <string name="update_allow">Yüklemeye izin ver</string>
-    <string name="update_allow_about">Sidekick\'in güncelleme yüklemesine izin ver, sonra Yükle\'yi seç.</string>
-    <string name="update_allow_fire_tv">Ayarlar → My Fire TV → Geliştirici seçenekleri → Bilinmeyen uygulamaları yükle yolunu izle ve Sidekick için izni aç.</string>
+    <string name="update_allow_about">CouchChat\'in güncelleme yüklemesine izin ver, sonra Yükle\'yi seç.</string>
+    <string name="update_allow_fire_tv">Ayarlar → My Fire TV → Geliştirici seçenekleri → Bilinmeyen uygulamaları yükle yolunu izle ve CouchChat için izni aç.</string>
     <string name="update_installer_error">Yükleyici açılamadı: <xliff:g id="message">%1$s</xliff:g></string>
 
     <!-- ======== What went wrong ======== -->
-    <string name="error_kick_blocked">Kick\'in güvenlik kontrolü Sidekick\'i şimdilik geri çevirdi. Bu genelde birkaç dakika içinde düzelir.</string>
+    <string name="error_kick_blocked">Kick\'in güvenlik kontrolü CouchChat\'i şimdilik geri çevirdi. Bu genelde birkaç dakika içinde düzelir.</string>
     <string name="error_kick_rate_limited">Kick şu an istekleri sınırlıyor. Bir dakika sonra tekrar dene.</string>
     <string name="error_sign_in_expired">Kick oturumunun süresi doldu. Ayarlar → Hesap bölümünden tekrar giriş yap.</string>
     <string name="error_sign_in_expired_on_tv">Kick oturumunun süresi doldu. TV\'de tekrar giriş yap (Ayarlar → Hesap).</string>
     <string name="error_kick_not_found">Kick bunu bulamadı. Adı değiştirilmiş veya kaldırılmış olabilir.</string>
     <string name="error_kick_server">Kick şu an sorun yaşıyor. Biraz sonra tekrar dene.</string>
-    <string name="error_kick_unexpected">Kick, Sidekick\'in beklediği gibi yanıt vermedi. Biraz sonra tekrar dene.</string>
-    <string name="error_kick_offline">Sidekick, Kick\'e ulaşamadı. İnternet bağlantını kontrol edip tekrar dene.</string>
+    <string name="error_kick_unexpected">Kick, CouchChat\'in beklediği gibi yanıt vermedi. Biraz sonra tekrar dene.</string>
+    <string name="error_kick_offline">CouchChat, Kick\'e ulaşamadı. İnternet bağlantını kontrol edip tekrar dene.</string>
     <string name="error_kick_other">Kick ile iletişimde bir sorun oldu. Biraz sonra tekrar dene.</string>
     <string name="error_no_connection">Kick\'e ulaşılamadı. İnternet bağlantını kontrol et.</string>
     <string name="error_no_connection_tv">Kick\'e ulaşılamadı. TV\'nin internet bağlantısını kontrol et.</string>
     <string name="error_too_many_tries">Çok fazla deneme yapıldı. Biraz bekle.</string>
     <string name="follow_saved_signed_out">Bu TV\'ye kaydedildi, ama Kick oturumunun süresi doldu. Hesabını güncellemek için tekrar giriş yap.</string>
-    <string name="follow_saved_for_later">Bu TV\'ye kaydedildi. Kick takibi henüz kabul etmedi, Sidekick daha sonra tekrar deneyecek.</string>
-    <string name="unfollow_saved_for_later">Bu TV\'ye kaydedildi. Kick takibi bırakmanı henüz kabul etmedi, Sidekick daha sonra tekrar deneyecek.</string>
+    <string name="follow_saved_for_later">Bu TV\'ye kaydedildi. Kick takibi henüz kabul etmedi, CouchChat daha sonra tekrar deneyecek.</string>
+    <string name="unfollow_saved_for_later">Bu TV\'ye kaydedildi. Kick takibi bırakmanı henüz kabul etmedi, CouchChat daha sonra tekrar deneyecek.</string>
 
     <!-- ======== Test my connection ======== -->
     <string name="test_running">Bağlantın test ediliyor…</string>

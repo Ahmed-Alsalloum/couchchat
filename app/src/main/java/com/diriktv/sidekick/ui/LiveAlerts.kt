@@ -153,7 +153,7 @@ object LiveAlerts : Application.ActivityLifecycleCallbacks {
         val line = { LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT) }
         texts.addView(TextView(act).apply {
             setText(R.string.alert_went_live)
-            setTextColor(act.getColor(R.color.kick_green))
+            setTextColor(act.getColor(R.color.kick_green_dim))
             textSize = 12f
             letterSpacing = Fmt.spacing(context, 0.08f)
             font(AppFonts.Weight.MEDIUM)
@@ -178,7 +178,7 @@ object LiveAlerts : Application.ActivityLifecycleCallbacks {
         // What to press, drawn as a button.
         texts.addView(TextView(act).apply {
             setText(if (act is PlayerActivity) R.string.alert_watch_ok else R.string.alert_watch_play)
-            setTextColor(0xFF000000.toInt())
+            setTextColor(0xFFFFFFFF.toInt())
             textSize = 13f
             font(AppFonts.Weight.BOLD)
             background = android.graphics.drawable.GradientDrawable().apply {

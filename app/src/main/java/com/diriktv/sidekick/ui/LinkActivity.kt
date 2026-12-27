@@ -16,8 +16,8 @@ import com.diriktv.sidekick.data.Video
  */
 class LinkActivity : Activity() {
     companion object {
-        fun watchUri(ctx: Context, slug: String): String = link(ctx, "sidekick://watch/${Uri.encode(slug)}")
-        fun vodUri(ctx: Context, uuid: String): String = link(ctx, "sidekick://vod/${Uri.encode(uuid)}")
+        fun watchUri(ctx: Context, slug: String): String = link(ctx, "couchchat://watch/${Uri.encode(slug)}")
+        fun vodUri(ctx: Context, uuid: String): String = link(ctx, "couchchat://vod/${Uri.encode(uuid)}")
 
         private fun link(ctx: Context, uri: String) =
             Intent(Intent.ACTION_VIEW, Uri.parse(uri)).setClass(ctx, LinkActivity::class.java).toUri(Intent.URI_INTENT_SCHEME)
@@ -32,7 +32,7 @@ class LinkActivity : Activity() {
             Prefs(this).history.firstOrNull { it.kind == HistoryEntry.VOD && it.videoId == target }
         } else null
         when {
-            data?.scheme != "sidekick" || target == null -> startActivity(Intent(this, MainActivity::class.java))
+            data?.scheme != "couchchat" || target == null -> startActivity(Intent(this, MainActivity::class.java))
             // Any app can send these links: only a plain channel name gets through to the player.
             data.host == "watch" && com.diriktv.sidekick.data.KickApi.isValidSlug(target) -> Nav.watchLive(this, target)
             vod != null -> Nav.watchVod(this, vod.slug, Video(target, vod.title, vod.source.orEmpty(), vod.thumbnail, vod.durationMs, 0, vod.createdAt, vod.category))

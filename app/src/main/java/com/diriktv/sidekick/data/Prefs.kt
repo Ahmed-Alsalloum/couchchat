@@ -243,6 +243,11 @@ class Prefs(context: Context) {
         set(v) = sp.edit().putBoolean("mini_progress", v).apply()
 
     /** Home card size: 0 small, 1 medium, 2 large. */
+    /** Home opens with a large featured banner; off, live followed channels are its first row. */
+    var homeBanner: Boolean
+        get() = sp.getBoolean("home_banner", false)
+        set(v) = sp.edit().putBoolean("home_banner", v).apply()
+
     var cardSize: Int
         get() = sp.getInt("card_size", 1)
         set(v) = sp.edit().putInt("card_size", v).apply()

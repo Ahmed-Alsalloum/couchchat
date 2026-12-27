@@ -168,7 +168,7 @@
     <string name="settings_card_size_ask">Con tarjetas más pequeñas caben más en cada fila de Inicio.</string>
     <string name="settings_start_page">Página inicial</string>
     <string name="settings_start_page_about">Dónde se abre la app</string>
-    <string name="settings_start_page_ask">La página en la que se abre Sidekick.</string>
+    <string name="settings_start_page_ask">La página en la que se abre CouchChat.</string>
     <string name="settings_stream_language">Idioma de los streams</string>
     <string name="settings_stream_language_about">Filtra las filas de Inicio</string>
     <string name="settings_stream_language_ask">Inicio muestra streams en este idioma.</string>
@@ -221,10 +221,10 @@
 
     <!-- ======== Settings: App ======== -->
 
-    <string name="settings_about">Acerca de Sidekick</string>
+    <string name="settings_about">Acerca de CouchChat</string>
     <string name="settings_about_about">App no oficial • sin relación con Kick • privacidad y licencia</string>
     <string name="settings_check_updates">Buscar actualizaciones</string>
-    <string name="settings_check_updates_about">Las actualizaciones vienen de <xliff:g id="address" example="github.com/DIRIKtv/sidekick">%1$s</xliff:g></string>
+    <string name="settings_check_updates_about">Las actualizaciones vienen de <xliff:g id="address" example="github.com/Ahmed-Alsalloum/couchchat">%1$s</xliff:g></string>
     <string name="settings_auto_updates">Actualizaciones automáticas</string>
     <string name="settings_auto_updates_about">Cuándo buscar una nueva versión y ofrecértela</string>
     <string name="settings_auto_updates_ask">Las nuevas versiones se ofrecen al abrir la app.</string>
@@ -266,10 +266,10 @@
     <string name="settings_unpair_confirm_about">Todos los teléfonos que escanearon el código del chat dejan de funcionar hasta que escaneen el nuevo.</string>
     <string name="settings_unpair_confirm_button">Desvincular</string>
     <string name="settings_unpair_done">Teléfonos desvinculados</string>
-    <string name="settings_app_tips">Sidekick <xliff:g id="version" example="1.12.0">%1$s</xliff:g> • una app no oficial para Kick, sin relación con Kick\nConsejos: mantén presionado OK (o presiona ☰) en un stream para abrir su canal.\nEn el reproductor: ◀ ▶ avanzan y retroceden (mantén presionado para ir más rápido), ▲ ▼ muestran los controles, ☰ abre los ajustes (multivista, temporizador de apagado).</string>
+    <string name="settings_app_tips">CouchChat <xliff:g id="version" example="1.12.0">%1$s</xliff:g> • una app no oficial para Kick, sin relación con Kick\nConsejos: mantén presionado OK (o presiona ☰) en un stream para abrir su canal.\nEn el reproductor: ◀ ▶ avanzan y retroceden (mantén presionado para ir más rápido), ▲ ▼ muestran los controles, ☰ abre los ajustes (multivista, temporizador de apagado).</string>
     <string name="about_subtitle">Una app de TV gratuita y de código abierto para ver Kick.</string>
     <string name="about_unofficial">Sin relación con Kick</string>
-    <string name="about_unofficial_about">Sidekick es una app no oficial. Kick no la creó, no la respalda ni le da soporte. \"Kick\" es una marca registrada de su propietario. Usa el sitio web público de Kick, que puede cambiar en cualquier momento.</string>
+    <string name="about_unofficial_about">CouchChat es una app no oficial. Kick no la creó, no la respalda ni le da soporte. \"Kick\" es una marca registrada de su propietario. Usa el sitio web público de Kick, que puede cambiar en cualquier momento.</string>
     <string name="about_privacy">Privacidad</string>
     <string name="about_privacy_about">Sin cuentas, anuncios ni rastreo. Tu sesión de Kick se queda en esta TV, cifrada, y solo se envía a Kick. Los ajustes y el historial de reproducción nunca salen del dispositivo.</string>
     <string name="about_privacy_about_reports">Sin cuentas, anuncios ni rastreo. Tu sesión de Kick se queda en esta TV, cifrada, y solo se envía a Kick. Los ajustes y el historial de reproducción nunca salen del dispositivo. Los informes de problemas solo se envían si los activas en Ajustes → Comentarios, y lo que escribas allí solo cuando presiones Enviar.</string>

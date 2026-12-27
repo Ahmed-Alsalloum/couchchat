@@ -6,7 +6,7 @@
     android:enterFadeDuration="160"
     android:exitFadeDuration="160">
     <item android:state_focused="true">
-        <shape><stroke android:width="2dp" android:color="@color/kick_green"/><corners android:radius="15dp"/></shape>
+        <shape><stroke android:width="2dp" android:color="@color/kick_green"/><corners android:radius="4dp"/></shape>
     </item>
     <item><color android:color="@android:color/transparent"/></item>
 </selector>

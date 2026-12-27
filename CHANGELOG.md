@@ -1,7 +1,18 @@
 # Changelog
 
-All notable changes to Sidekick. Each version's notes are also on its
-[GitHub release](https://github.com/DIRIKtv/sidekick/releases).
+CouchChat is based on [Sidekick](https://github.com/DIRIKtv/sidekick) 1.12.1 by DIRIKtv. Entries below
+1.0.0 are Sidekick's own history.
+
+## 1.0.0 · December 27, 2026
+
+- **Write in chat with the remote:** the pencil button in the player, or hold OK while watching
+- **Speak your message:** press the microphone, talk, and your words appear as text to check before sending. Choose the language it listens for
+- **Pick emotes:** the channel's Kick and 7TV emotes, in a row under the message
+- **Sign in on the TV:** type your Kick login with the remote, or open kick.com, with no phone needed
+- **New look:** a text side menu, black and crimson, square cards, and the live channels you follow first on Home
+- **Fixed:** voice search could be missing on TVs with Android 11 or newer
+
+# Sidekick's history
 
 ## 1.12.1 · December 24, 2026
 

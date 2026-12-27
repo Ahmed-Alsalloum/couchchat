@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Writing (or speaking) in chat, and signing in, with the remote. -->
+<resources>
+    <string name="composer_write">اكتب رسالة</string>
+    <string name="composer_to">رسالة إلى %1$s</string>
+    <string name="composer_speak">انطق رسالتك</string>
+    <string name="composer_hint">اضغط OK على المربع للكتابة. اضغط مطولًا على OK أثناء المشاهدة لفتحه بسرعة.</string>
+    <string name="composer_hint_voice">اضغط OK على المربع للكتابة، أو على الميكروفون للتحدث.</string>
+    <string name="composer_tv_language">لغة التلفزيون</string>
+    <string name="composer_starting">جارٍ تشغيل الميكروفون…</string>
+    <string name="composer_listening">أستمع… قل رسالتك.</string>
+    <string name="composer_check">راجع رسالتك ثم اضغط OK لإرسالها.</string>
+    <string name="composer_not_heard">لم أسمعك جيدًا. اضغط الميكروفون للمحاولة مجددًا.</string>
+    <string name="composer_no_speech">لا توجد خدمة تعرّف على الكلام في هذا التلفزيون. لا يزال بإمكانك الكتابة.</string>
+    <string name="composer_speech_offline">يحتاج التعرّف على الكلام إلى الإنترنت. تحقق من الاتصال وحاول مجددًا.</string>
+    <string name="composer_speech_failed">لم يعمل الميكروفون. حاول مجددًا أو اكتب رسالتك.</string>
+    <string name="composer_mic_denied">إذن الميكروفون متوقف. فعّله من إعدادات التلفزيون (التطبيقات) أو اكتب رسالتك.</string>
+    <string name="composer_sending">جارٍ الإرسال…</string>
+    <string name="composer_sent">أُرسلت الرسالة</string>
+    <string name="composer_not_ready">الدردشة ليست جاهزة بعد.</string>
+    <string name="composer_sign_in">سجّل الدخول إلى Kick للدردشة.</string>
+    <string name="composer_channel_changed">تغيّر البث، لذا لم تُرسل الرسالة.</string>
+    <string name="tv_login_type">اكتبها على التلفزيون</string>
+    <string name="tv_login_open">افتح kick.com</string>
+    <string name="tv_login_title">بيانات دخول Kick</string>
+    <string name="tv_login_user">البريد الإلكتروني أو اسم المستخدم</string>
+    <string name="tv_login_password">كلمة المرور</string>
+    <string name="tv_login_code_title">أدخل الرمز الذي أرسله Kick إلى بريدك</string>
+    <string name="tv_login_code">رمز التحقق</string>
+    <string name="tv_login_code_sent">أرسل Kick رمزًا إلى بريدك الإلكتروني. أدخله هنا.</string>
+    <string name="settings_home_banner">لافتة كبيرة في الرئيسية</string>
+    <string name="settings_home_banner_about">صورة كبيرة في الأعلى. عند إيقافها تبدأ الرئيسية بالقنوات المباشرة التي تتابعها</string>
+</resources>

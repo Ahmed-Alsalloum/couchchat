@@ -108,10 +108,10 @@
     <!-- ======== Shown when the app opens ======== -->
 
     <string name="whats_new">Novedades</string>
-    <string name="crash_title">Sidekick se cerró inesperadamente</string>
+    <string name="crash_title">CouchChat se cerró inesperadamente</string>
     <string name="crash_eyebrow">La última vez</string>
     <string name="crash_send_automatically">Enviar los próximos informes automáticamente</string>
-    <string name="crash_send_automatically_about">A partir de ahora, los detalles técnicos de los cierres inesperados y de los streams que no se reproducen se envían al desarrollador de Sidekick a través de Sentry. Nunca se incluyen tu cuenta, los canales que ves, tus búsquedas ni el chat. Puedes desactivarlo en Ajustes → Comentarios.</string>
+    <string name="crash_send_automatically_about">A partir de ahora, los detalles técnicos de los cierres inesperados y de los streams que no se reproducen se envían al desarrollador de CouchChat a través de Sentry. Nunca se incluyen tu cuenta, los canales que ves, tus búsquedas ni el chat. Puedes desactivarlo en Ajustes → Comentarios.</string>
     <string name="crash_automatic_on">Los informes de problemas están activados. Aun así, puedes reportar este error aquí.</string>
     <string name="crash_dont_report">No reportar</string>
 
@@ -215,8 +215,8 @@
 
     <string name="login_title">Inicia sesión con tu teléfono</string>
     <string name="login_steps">"1.  Conecta tu teléfono a la misma red Wi-Fi que esta TV\n2.  Escanea el código con la cámara del teléfono\n3.  Escribe tus datos de acceso de Kick en el teléfono"</string>
-    <string name="login_hint">"ATRÁS cancela  •  ☰ inicia sesión en la TV con el control remoto"</string>
-    <string name="login_unofficial">Sidekick es una app no oficial, sin relación con Kick. Tus datos de acceso solo se envían a <xliff:g id="address">kick.com</xliff:g>.</string>
+    <string name="login_hint">"ATRÁS cancela"</string>
+    <string name="login_unofficial">CouchChat es una app no oficial, sin relación con Kick. Tus datos de acceso solo se envían a <xliff:g id="address">kick.com</xliff:g>.</string>
     <string name="login_qr_description">Código QR: escanéalo para iniciar sesión en tu teléfono</string>
     <string name="login_no_network">Para iniciar sesión con el teléfono, la TV debe estar conectada por Wi-Fi o Ethernet.</string>
     <string name="login_loading">Cargando <xliff:g id="address">kick.com</xliff:g>…</string>
@@ -226,9 +226,9 @@
     <string name="login_enter_code">Kick envió un código de verificación a tu correo. Escríbelo en tu teléfono.</string>
     <string name="login_checking_code">Comprobando el código…</string>
     <string name="login_done">Sesión iniciada como <xliff:g id="user" example="ann">%1$s</xliff:g>. Ya puedes dejar el teléfono.</string>
-    <string name="login_wrong_page">La TV no está en la página de inicio de sesión de <xliff:g id="address">kick.com</xliff:g>. Presiona ☰ para revisarla y vuelve a intentarlo.</string>
-    <string name="login_code_wrong_page">La TV no está en <xliff:g id="address">kick.com</xliff:g> ahora mismo. Presiona ☰ para revisarla y vuelve a intentarlo.</string>
-    <string name="login_security_check">Puede que Kick pida una verificación de seguridad. Presiona ☰ para completarla en la TV con el control remoto.</string>
+    <string name="login_wrong_page">La TV no está en la página de inicio de sesión de <xliff:g id="address">kick.com</xliff:g>. Elige «Abrir kick.com» para revisarla y vuelve a intentarlo.</string>
+    <string name="login_code_wrong_page">La TV no está en <xliff:g id="address">kick.com</xliff:g> ahora mismo. Elige «Abrir kick.com» para revisarla y vuelve a intentarlo.</string>
+    <string name="login_security_check">Puede que Kick pida una verificación de seguridad. Elige «Abrir kick.com» para completarla en la TV con el control remoto.</string>
 
     <!-- ======== Go-live alerts ======== -->
 
@@ -336,26 +336,26 @@
     <string name="drops_streams_none">Ningún canal que cuente está en vivo ahora mismo</string>
     <string name="drops_streams_none_about">Vuelve a intentarlo más tarde o explora <xliff:g id="game" example="Rust">%1$s</xliff:g></string>
 
-    <!-- ======== Updating Sidekick ======== -->
+    <!-- ======== Updating CouchChat ======== -->
 
     <string name="update_schedule_open">Al abrir la app</string>
     <string name="update_schedule_daily">Una vez al día</string>
     <string name="update_schedule_off_about">Solo cuando las busques en Ajustes</string>
-    <string name="update_error_not_github">Esa actualización no es de la página de Sidekick en GitHub, así que no se descargó.</string>
+    <string name="update_error_not_github">Esa actualización no es de la página de CouchChat en GitHub, así que no se descargó.</string>
     <string name="update_error_redirected">La descarga se redirigió a un sitio que no es GitHub, así que se detuvo.</string>
     <string name="update_error_code">La descarga falló (%1$d)</string>
     <string name="update_error_empty">Descarga vacía</string>
     <string name="update_error_other">La descarga falló</string>
     <string name="update_error_incomplete">La descarga no es una app completa. Vuelve a intentarlo.</string>
-    <string name="update_error_not_sidekick">La descarga no es Sidekick, así que no se instalará.</string>
-    <string name="update_error_signature">Esta actualización no está firmada por el desarrollador de Sidekick, así que no se instalará. Descarga Sidekick desde <xliff:g id="address" example="github.com/DIRIKtv/sidekick">%1$s</xliff:g>.</string>
+    <string name="update_error_not_sidekick">La descarga no es CouchChat, así que no se instalará.</string>
+    <string name="update_error_signature">Esta actualización no está firmada por el desarrollador de CouchChat, así que no se instalará. Descarga CouchChat desde <xliff:g id="address" example="github.com/Ahmed-Alsalloum/couchchat">%1$s</xliff:g>.</string>
     <string name="update_error_offline">La descarga se detuvo. Revisa tu conexión a internet y vuelve a intentarlo.</string>
     <string name="update_checking">Buscando actualizaciones…</string>
     <string name="update_latest">Tienes la última versión.</string>
     <string name="update_check_offline">No se pudieron buscar actualizaciones. Revisa tu conexión a internet y vuelve a intentarlo.</string>
     <string name="update_check_failed">No se pudieron buscar actualizaciones. GitHub no respondió. Vuelve a intentarlo en unos minutos.</string>
     <string name="update_available">Actualización disponible</string>
-    <string name="update_no_notes">Hay una nueva versión de Sidekick lista.</string>
+    <string name="update_no_notes">Hay una nueva versión de CouchChat lista.</string>
     <string name="update_now">Actualizar ahora</string>
     <string name="update_not_now">Ahora no</string>
     <string name="update_skip">Omitir esta versión</string>
@@ -368,31 +368,31 @@
     <string name="update_long_wait">esto puede tardar un rato</string>
     <string name="update_failed">La descarga no terminó</string>
     <string name="update_ready">Lista para instalar</string>
-    <string name="update_downloaded">Sidekick <xliff:g id="version" example="1.13.0">%1$s</xliff:g> ya está descargado.</string>
+    <string name="update_downloaded">CouchChat <xliff:g id="version" example="1.13.0">%1$s</xliff:g> ya está descargado.</string>
     <string name="update_install_now">Instalar ahora</string>
     <string name="update_install">Instalar</string>
     <string name="update_allow">Permitir instalación</string>
-    <string name="update_allow_about">Permite que Sidekick instale actualizaciones y luego elige Instalar.</string>
-    <string name="update_allow_fire_tv">Abre Configuración → Mi Fire TV → Opciones para desarrolladores → Instalar aplicaciones desconocidas y activa Sidekick.</string>
+    <string name="update_allow_about">Permite que CouchChat instale actualizaciones y luego elige Instalar.</string>
+    <string name="update_allow_fire_tv">Abre Configuración → Mi Fire TV → Opciones para desarrolladores → Instalar aplicaciones desconocidas y activa CouchChat.</string>
     <string name="update_installer_error">No se pudo abrir el instalador: <xliff:g id="message">%1$s</xliff:g></string>
 
     <!-- ======== What went wrong ======== -->
 
-    <string name="error_kick_blocked">La verificación de seguridad de Kick rechazó a Sidekick por ahora. Suele resolverse en unos minutos.</string>
+    <string name="error_kick_blocked">La verificación de seguridad de Kick rechazó a CouchChat por ahora. Suele resolverse en unos minutos.</string>
     <string name="error_kick_rate_limited">Kick está limitando las solicitudes ahora mismo. Vuelve a intentarlo en un minuto.</string>
     <string name="error_sign_in_expired">Tu sesión de Kick expiró. Vuelve a iniciar sesión en Ajustes → Cuenta.</string>
     <string name="error_sign_in_expired_on_tv">Tu sesión de Kick expiró. Vuelve a iniciar sesión en tu TV (Ajustes → Cuenta).</string>
     <string name="error_kick_not_found">Kick no lo encontró. Puede que haya cambiado de nombre o se haya eliminado.</string>
     <string name="error_kick_server">Kick tiene problemas ahora mismo. Vuelve a intentarlo en un rato.</string>
-    <string name="error_kick_unexpected">Kick no respondió como Sidekick esperaba. Vuelve a intentarlo en un rato.</string>
-    <string name="error_kick_offline">Sidekick no pudo conectar con Kick. Revisa tu conexión a internet y vuelve a intentarlo.</string>
+    <string name="error_kick_unexpected">Kick no respondió como CouchChat esperaba. Vuelve a intentarlo en un rato.</string>
+    <string name="error_kick_offline">CouchChat no pudo conectar con Kick. Revisa tu conexión a internet y vuelve a intentarlo.</string>
     <string name="error_kick_other">Algo salió mal al comunicarse con Kick. Vuelve a intentarlo en un rato.</string>
     <string name="error_no_connection">No se pudo conectar con Kick. Revisa tu conexión a internet.</string>
     <string name="error_no_connection_tv">No se pudo conectar con Kick. Revisa la conexión a internet de tu TV.</string>
     <string name="error_too_many_tries">Demasiados intentos. Espera un momento.</string>
     <string name="follow_saved_signed_out">Guardado en esta TV, pero tu sesión de Kick expiró. Vuelve a iniciar sesión para actualizar tu cuenta.</string>
-    <string name="follow_saved_for_later">Guardado en esta TV. Kick todavía no registró que sigues el canal; Sidekick volverá a intentarlo más tarde.</string>
-    <string name="unfollow_saved_for_later">Guardado en esta TV. Kick todavía no registró que dejaste de seguir el canal; Sidekick volverá a intentarlo más tarde.</string>
+    <string name="follow_saved_for_later">Guardado en esta TV. Kick todavía no registró que sigues el canal; CouchChat volverá a intentarlo más tarde.</string>
+    <string name="unfollow_saved_for_later">Guardado en esta TV. Kick todavía no registró que dejaste de seguir el canal; CouchChat volverá a intentarlo más tarde.</string>
 
     <!-- ======== Test my connection ======== -->
 

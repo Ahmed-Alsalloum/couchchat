@@ -46,7 +46,7 @@
                 android:layout_marginTop="4dp"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textColor="@color/kick_green"
+                android:textColor="@color/kick_green_dim"
                 android:textSize="15sp" />
         </LinearLayout>
     </LinearLayout>

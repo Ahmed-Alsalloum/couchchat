@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Settings → Feedback: writing to Sidekick's developer from the TV, or on a phone through a page the TV serves. -->
+<!-- Settings → Feedback: writing to CouchChat's developer from the TV, or on a phone through a page the TV serves. -->
 <resources>
     <!-- Name of the section in Settings, and the small heading above its menus. -->
     <string name="feedback_section">Feedback</string>
 
     <!-- Rows in Settings → Feedback; also the titles of the screens they open. -->
     <string name="feedback_bug">Report a bug</string>
-    <string name="feedback_bug_summary">Something not working? Tell Sidekick\'s developer, from your phone or here</string>
+    <string name="feedback_bug_summary">Something not working? Tell CouchChat\'s developer, from your phone or here</string>
     <!-- The same row in copies of the app that can only link to GitHub, a website for reporting problems in software. -->
     <string name="feedback_bug_summary_github">Opens a bug report on GitHub on your phone, with this TV\'s details filled in</string>
     <string name="feedback_suggest">Suggest a feature</string>
-    <string name="feedback_suggest_summary">Something you\'d like Sidekick to do, or do better</string>
+    <string name="feedback_suggest_summary">Something you\'d like CouchChat to do, or do better</string>
     <!-- A switch. Sentry is the name of a service. -->
     <string name="feedback_reports">Send problem reports</string>
-    <string name="feedback_reports_summary">When Sidekick crashes or a stream won\'t play, sends the technical details to its developer through Sentry. Your account, the channels you watch, your searches and chat are never included.</string>
+    <string name="feedback_reports_summary">When CouchChat crashes or a stream won\'t play, sends the technical details to its developer through Sentry. Your account, the channels you watch, your searches and chat are never included.</string>
 
     <!-- What is sent along with the message. %1$s: app version, like 1.12.0. %2$s: the TV's maker and model. %3$s: Android version, like 12. -->
-    <string name="feedback_included">Sent with it: Sidekick %1$s, %2$s, Android %3$s.</string>
+    <string name="feedback_included">Sent with it: CouchChat %1$s, %2$s, Android %3$s.</string>
     <string name="feedback_never">Your Kick account and what you watch are never included.</string>
 
     <!-- The menu that opens first. -->
@@ -26,7 +26,7 @@
     <string name="feedback_on_tv_sub">With the TV\'s keyboard</string>
     <string name="feedback_crash_include">Include the last crash</string>
     <!-- Under "Include the last crash". -->
-    <string name="feedback_crash_include_sub">Which error it was and where in Sidekick\'s code. You can read it before sending.</string>
+    <string name="feedback_crash_include_sub">Which error it was and where in CouchChat\'s code. You can read it before sending.</string>
     <!-- Whether the crash is included. -->
     <string name="feedback_crash_on">Yes</string>
     <string name="feedback_crash_off">No</string>
@@ -54,19 +54,19 @@
     <!-- While sending, and how it went. -->
     <string name="feedback_sending">Sending…</string>
     <string name="feedback_sent">Sent. Thank you!</string>
-    <string name="feedback_sent_about">It\'s with Sidekick\'s developer now. If you left an email address, you may get a reply there.</string>
+    <string name="feedback_sent_about">It\'s with CouchChat\'s developer now. If you left an email address, you may get a reply there.</string>
     <string name="feedback_failed">Couldn\'t send it</string>
-    <string name="feedback_failed_offline">It didn\'t get through. Check the TV\'s internet connection and try again in a moment. What you wrote is kept until you close Sidekick.</string>
+    <string name="feedback_failed_offline">It didn\'t get through. Check the TV\'s internet connection and try again in a moment. What you wrote is kept until you close CouchChat.</string>
     <plurals name="feedback_failed_wait">
-        <item quantity="one">Too many messages right now. Try again in %1$d minute. What you wrote is kept until you close Sidekick.</item>
-        <item quantity="other">Too many messages right now. Try again in %1$d minutes. What you wrote is kept until you close Sidekick.</item>
+        <item quantity="one">Too many messages right now. Try again in %1$d minute. What you wrote is kept until you close CouchChat.</item>
+        <item quantity="other">Too many messages right now. Try again in %1$d minutes. What you wrote is kept until you close CouchChat.</item>
     </plurals>
-    <string name="feedback_failed_refused">Sidekick can\'t take messages here at the moment. Scan with your phone to post it on GitHub instead, with what you wrote filled in. Posts there are public.</string>
+    <string name="feedback_failed_refused">CouchChat can\'t take messages here at the moment. Scan with your phone to post it on GitHub instead, with what you wrote filled in. Posts there are public.</string>
 
     <!-- The QR code for GitHub. -->
-    <string name="feedback_github_bug_body">Scan with your phone to open a bug report on GitHub. Sidekick\'s version and this TV\'s model are filled in for you. Nothing is sent until you submit it, and it\'s public.\n\nStreams buffering? Try Test my connection first, in Settings → App.</string>
-    <!-- The same, when Sidekick crashed before. -->
-    <string name="feedback_github_crash_body">Scan with your phone to open a bug report on GitHub. Sidekick\'s version, this TV\'s model and the details of the last crash are filled in for you. Nothing is sent until you submit it, and it\'s public.</string>
+    <string name="feedback_github_bug_body">Scan with your phone to open a bug report on GitHub. CouchChat\'s version and this TV\'s model are filled in for you. Nothing is sent until you submit it, and it\'s public.\n\nStreams buffering? Try Test my connection first, in Settings → App.</string>
+    <!-- The same, when CouchChat crashed before. -->
+    <string name="feedback_github_crash_body">Scan with your phone to open a bug report on GitHub. CouchChat\'s version, this TV\'s model and the details of the last crash are filled in for you. Nothing is sent until you submit it, and it\'s public.</string>
     <string name="feedback_github_suggest_body">Scan with your phone to post your idea on GitHub. Nothing is sent until you submit it, and it\'s public.</string>
 
     <!-- The sheet that opens after a crash. -->
@@ -74,8 +74,8 @@
     <string name="feedback_after_crash_report">Report it</string>
 
     <!-- The page on the phone. -->
-    <string name="feedback_page_title">Sidekick feedback</string>
-    <string name="feedback_page_tip">Streams buffering? In Sidekick on your TV, Settings → App → Test my connection can tell you why.</string>
+    <string name="feedback_page_title">CouchChat feedback</string>
+    <string name="feedback_page_tip">Streams buffering? In CouchChat on your TV, Settings → App → Test my connection can tell you why.</string>
     <string name="feedback_page_crash_show">See what\'s in it</string>
     <string name="feedback_page_empty">Write something first.</string>
     <string name="feedback_page_refused">Couldn\'t send it. Your TV shows a code for posting it on GitHub instead.</string>

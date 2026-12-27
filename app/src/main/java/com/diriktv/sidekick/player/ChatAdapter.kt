@@ -465,9 +465,9 @@ class ChatAdapter(private val context: Context, var textSizeSp: Int) : RecyclerV
 
     private fun parseColor(c: String?): Int = readableColors.getOrPut(c.orEmpty()) {
         val raw = try {
-            if (c.isNullOrBlank()) 0xFF53FC18.toInt() else Color.parseColor(c)
+            if (c.isNullOrBlank()) 0xFFE0667F.toInt() else Color.parseColor(c)
         } catch (e: Exception) {
-            0xFF53FC18.toInt()
+            0xFFE0667F.toInt()
         }
         ReadableColor.on(raw, ReadableColor.CHAT_BACKGROUND)
     }

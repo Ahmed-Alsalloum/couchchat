@@ -132,7 +132,7 @@ internal class ChatLayoutEditor(private val act: PlayerActivity) {
                 setText(t.title)
                 textSize = 15f
                 font(if (on) AppFonts.Weight.BLACK else AppFonts.Weight.MEDIUM)
-                setTextColor(if (on) 0xFF0B0E0F.toInt() else act.getColor(R.color.text_secondary))
+                setTextColor(if (on) 0xFFFFFFFF.toInt() else act.getColor(R.color.text_secondary))
                 setPadding(act.dp(14), act.dp(6), act.dp(14), act.dp(6))
                 if (on) background = android.graphics.drawable.GradientDrawable().apply {
                     setColor(act.getColor(R.color.kick_green))

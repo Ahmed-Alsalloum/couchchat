@@ -15,7 +15,7 @@
     <!-- ======== Signing in ======== -->
 
     <!-- Title of the browser tab. -->
-    <string name="pairing_page_title">Sidekick sign in</string>
+    <string name="pairing_page_title">CouchChat sign in</string>
     <string name="pairing_page_heading">Sign in on your TV</string>
     <string name="pairing_page_intro">Type your Kick login here and your TV signs in.</string>
     <string name="pairing_page_code_heading">Check your email</string>
@@ -36,7 +36,7 @@
     <string name="pairing_page_signed_in">Signed in</string>
     <!-- The page's heading once it worked. -->
     <string name="pairing_page_signed_in_heading">You\'re signed in</string>
-    <string name="pairing_page_note">Your login goes straight from this page to your TV over your home network, and from the TV to kick.com. Sidekick is an unofficial app, not affiliated with Kick.</string>
+    <string name="pairing_page_note">Your login goes straight from this page to your TV over your home network, and from the TV to kick.com. CouchChat is an unofficial app, not affiliated with Kick.</string>
     <!-- Status lines while it works. -->
     <string name="pairing_page_sending">Sending to your TV…</string>
     <string name="pairing_page_sending_code">Sending the code…</string>
@@ -49,7 +49,7 @@
     <!-- ======== Chat from your phone ======== -->
 
     <!-- Title of the browser tab. -->
-    <string name="phone_chat_page_title">Sidekick chat</string>
+    <string name="phone_chat_page_title">CouchChat chat</string>
     <!-- In the empty box for typing a message. About 25 letters. -->
     <string name="phone_chat_page_hint">Send a message</string>
     <!-- Button beside that box. Verb. About 8 letters. -->
@@ -108,11 +108,11 @@
     <!-- "Back up &amp; restore" is a row in the TV's settings: use the same words as settings_backup. -->
     <string name="backup_link_expired">This link has expired. Open Back up &amp; restore on your TV again.</string>
     <string name="backup_too_many_requests">Too many requests. Wait a moment.</string>
-    <string name="backup_not_a_backup">That isn\'t a Sidekick backup file.</string>
+    <string name="backup_not_a_backup">That isn\'t a CouchChat backup file.</string>
     <!-- Title of the browser tab. -->
-    <string name="backup_page_title">Sidekick backup</string>
+    <string name="backup_page_title">CouchChat backup</string>
     <string name="backup_page_heading">Back up &amp; restore</string>
-    <string name="backup_page_intro">Your Sidekick settings, favourites, watch history and where you stopped in past broadcasts. Your Kick sign-in isn\'t included.</string>
+    <string name="backup_page_intro">Your CouchChat settings, favourites, watch history and where you stopped in past broadcasts. Your Kick sign-in isn\'t included.</string>
     <string name="backup_page_save">Save a backup</string>
     <string name="backup_page_save_about">Keeps a file on this phone.</string>
     <!-- Button. About 25 letters. -->
@@ -122,6 +122,6 @@
     <string name="backup_page_restore_about">Pick a backup file. Your TV asks before replacing anything.</string>
     <!-- Button. About 25 letters. -->
     <string name="backup_page_choose">Choose a backup file</string>
-    <string name="backup_page_too_big">That file is too big to be a Sidekick backup.</string>
+    <string name="backup_page_too_big">That file is too big to be a CouchChat backup.</string>
     <string name="backup_page_sent">Sent. Confirm on your TV to restore it.</string>
 </resources>

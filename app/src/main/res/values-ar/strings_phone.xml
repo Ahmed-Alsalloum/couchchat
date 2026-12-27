@@ -9,7 +9,7 @@
     <string name="phone_page_offline">لا يمكن الوصول إلى تلفزيونك. هل هاتفك على شبكة Wi-Fi نفسها؟</string>
 
     <!-- ======== Signing in ======== -->
-    <string name="pairing_page_title">تسجيل الدخول إلى Sidekick</string>
+    <string name="pairing_page_title">تسجيل الدخول إلى CouchChat</string>
     <string name="pairing_page_heading">تسجيل الدخول على تلفزيونك</string>
     <string name="pairing_page_intro">بعد كتابة بيانات دخول Kick هنا، يسجّل تلفزيونك الدخول.</string>
     <string name="pairing_page_code_heading">رمز في بريدك الإلكتروني</string>
@@ -23,7 +23,7 @@
     <string name="pairing_page_verify">التحقق</string>
     <string name="pairing_page_signed_in">تم تسجيل الدخول</string>
     <string name="pairing_page_signed_in_heading">تم تسجيل دخولك</string>
-    <string name="pairing_page_note">تنتقل بيانات دخولك مباشرةً من هذه الصفحة إلى تلفزيونك عبر شبكة منزلك، ومن التلفزيون إلى kick.com. تطبيق Sidekick غير رسمي ولا يتبع Kick.</string>
+    <string name="pairing_page_note">تنتقل بيانات دخولك مباشرةً من هذه الصفحة إلى تلفزيونك عبر شبكة منزلك، ومن التلفزيون إلى kick.com. تطبيق CouchChat غير رسمي ولا يتبع Kick.</string>
     <string name="pairing_page_sending">جارٍ الإرسال إلى تلفزيونك…</string>
     <string name="pairing_page_sending_code">جارٍ إرسال الرمز…</string>
     <string name="pairing_page_working">لحظات بينما يتواصل تلفزيونك مع Kick.</string>
@@ -33,7 +33,7 @@
     <string name="pairing_page_offline">لا يمكن الوصول إلى تلفزيونك. يُرجى التأكد من أن هاتفك على شبكة Wi-Fi نفسها.</string>
 
     <!-- ======== Chat from your phone ======== -->
-    <string name="phone_chat_page_title">دردشة Sidekick</string>
+    <string name="phone_chat_page_title">دردشة CouchChat</string>
     <string name="phone_chat_page_hint">إرسال رسالة</string>
     <string name="phone_chat_page_send">إرسال</string>
     <string name="phone_chat_page_tab_channel">القناة</string>
@@ -80,16 +80,16 @@
     <!-- ======== Back up and restore ======== -->
     <string name="backup_link_expired">انتهت صلاحية هذا الرابط. يُرجى فتح «النسخ الاحتياطي والاستعادة» على تلفزيونك مجددًا.</string>
     <string name="backup_too_many_requests">طلبات كثيرة جدًا. يُرجى الانتظار قليلًا.</string>
-    <string name="backup_not_a_backup">هذا ليس ملف نسخة احتياطية من Sidekick.</string>
-    <string name="backup_page_title">نسخة Sidekick الاحتياطية</string>
+    <string name="backup_not_a_backup">هذا ليس ملف نسخة احتياطية من CouchChat.</string>
+    <string name="backup_page_title">نسخة CouchChat الاحتياطية</string>
     <string name="backup_page_heading">النسخ الاحتياطي والاستعادة</string>
-    <string name="backup_page_intro">إعداداتك في Sidekick ومفضلتك وسجل مشاهدتك ومواضع توقفك في البثوث السابقة. لا تتضمن النسخة تسجيل دخولك إلى Kick.</string>
+    <string name="backup_page_intro">إعداداتك في CouchChat ومفضلتك وسجل مشاهدتك ومواضع توقفك في البثوث السابقة. لا تتضمن النسخة تسجيل دخولك إلى Kick.</string>
     <string name="backup_page_save">حفظ نسخة احتياطية</string>
     <string name="backup_page_save_about">يحفظ ملفًا على هذا الهاتف.</string>
     <string name="backup_page_download">تنزيل النسخة الاحتياطية</string>
     <string name="backup_page_restore">استعادة</string>
     <string name="backup_page_restore_about">يمكنك اختيار ملف نسخة احتياطية. يسأل تلفزيونك قبل استبدال أي شيء.</string>
     <string name="backup_page_choose">اختيار ملف نسخة احتياطية</string>
-    <string name="backup_page_too_big">هذا الملف أكبر من أن يكون نسخة احتياطية من Sidekick.</string>
+    <string name="backup_page_too_big">هذا الملف أكبر من أن يكون نسخة احتياطية من CouchChat.</string>
     <string name="backup_page_sent">تم الإرسال. لاستعادتها، يلزم التأكيد على تلفزيونك.</string>
 </resources>

@@ -122,7 +122,7 @@ class FeedbackTest {
     fun whereToSend() {
         val e = Feedback.Endpoint.of("https://abc123@o1.ingest.us.sentry.io/42")!!
         assertEquals("https://o1.ingest.us.sentry.io/api/42/envelope/", e.url.toString())
-        assertEquals("Sentry sentry_version=7,sentry_client=sidekick/${BuildConfig.VERSION_NAME},sentry_key=abc123", e.auth)
+        assertEquals("Sentry sentry_version=7,sentry_client=couchchat/${BuildConfig.VERSION_NAME},sentry_key=abc123", e.auth)
         val own = Feedback.Endpoint.of("http://k:s@192.0.2.1:9000/some/path/7")!!
         assertEquals("http://192.0.2.1:9000/some/path/api/7/envelope/", own.url.toString())
         assertTrue(own.auth.endsWith(",sentry_key=k,sentry_secret=s"))
@@ -185,7 +185,7 @@ class FeedbackTest {
             val headers = sentry.head.lines().drop(1).filter { it.isNotBlank() }.associate { it.substringBefore(':').lowercase() to it.substringAfter(": ").trim() }
             assertEquals(setOf("user-agent", "x-sentry-auth", "content-type", "content-length", "host", "connection", "accept-encoding"), headers.keys)
             assertEquals("application/x-sentry-envelope", headers["content-type"])
-            assertEquals("sidekick/${BuildConfig.VERSION_NAME}", headers["user-agent"])
+            assertEquals("couchchat/${BuildConfig.VERSION_NAME}", headers["user-agent"])
             assertEquals(sentry.endpoint.auth, headers["x-sentry-auth"])
             assertEquals(r.id, JSONObject(sentry.body.lines()[2]).getString("event_id"))
 
@@ -217,7 +217,7 @@ class FeedbackTest {
         assertEquals("Crash: IllegalStateException", bug.queryParameter("title"))
         assertEquals("Sony BRAVIA", bug.queryParameter("model"))
         assertEquals(BuildConfig.VERSION_NAME, bug.queryParameter("version"))
-        assertTrue(bug.queryParameter("what")!!.startsWith("Sidekick closed unexpectedly.\n\n```\nCrashed 2026-12-20"))
+        assertTrue(bug.queryParameter("what")!!.startsWith("CouchChat closed unexpectedly.\n\n```\nCrashed 2026-12-20"))
         assertTrue(Feedback.githubUrl(Kind.BUG, "x".repeat(9_000), "y".repeat(9_000), "z").length < 2_000)
     }
 

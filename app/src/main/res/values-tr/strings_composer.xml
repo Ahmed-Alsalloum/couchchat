@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Writing (or speaking) in chat, and signing in, with the remote. -->
+<resources>
+    <string name="composer_write">Mesaj yaz</string>
+    <string name="composer_to">%1$s kanalına mesaj</string>
+    <string name="composer_speak">Mesajını söyle</string>
+    <string name="composer_hint">Yazmak için kutuda OK\'a bas. Hızlı açmak için izlerken OK\'u basılı tut.</string>
+    <string name="composer_hint_voice">Yazmak için kutuda, konuşmak için mikrofonda OK\'a bas.</string>
+    <string name="composer_tv_language">TV dili</string>
+    <string name="composer_starting">Mikrofon açılıyor…</string>
+    <string name="composer_listening">Dinliyor… mesajını söyle.</string>
+    <string name="composer_check">Mesajını kontrol et, göndermek için OK\'a bas.</string>
+    <string name="composer_not_heard">Anlaşılamadı. Yeniden denemek için mikrofona bas.</string>
+    <string name="composer_no_speech">Bu TV\'de konuşma hizmeti yok. Mesajını yine de yazabilirsin.</string>
+    <string name="composer_speech_offline">Konuşma için internet gerekiyor. Bağlantını kontrol edip yeniden dene.</string>
+    <string name="composer_speech_failed">Mikrofon açılmadı. Yeniden dene ya da mesajını yaz.</string>
+    <string name="composer_mic_denied">Mikrofon izni kapalı. TV ayarlarından (Uygulamalar) aç ya da mesajını yaz.</string>
+    <string name="composer_sending">Gönderiliyor…</string>
+    <string name="composer_sent">Mesaj gönderildi</string>
+    <string name="composer_not_ready">Sohbet henüz hazır değil.</string>
+    <string name="composer_sign_in">Sohbet için Kick\'e giriş yap.</string>
+    <string name="composer_channel_changed">Yayın değişti, bu yüzden gönderilmedi.</string>
+    <string name="tv_login_type">TV\'de yaz</string>
+    <string name="tv_login_open">kick.com\'u aç</string>
+    <string name="tv_login_title">Kick girişin</string>
+    <string name="tv_login_user">E-posta veya kullanıcı adı</string>
+    <string name="tv_login_password">Şifre</string>
+    <string name="tv_login_code_title">Kick\'in gönderdiği kodu gir</string>
+    <string name="tv_login_code">Doğrulama kodu</string>
+    <string name="tv_login_code_sent">Kick e-postana bir kod gönderdi. Buraya gir.</string>
+    <string name="settings_home_banner">Ana sayfada büyük afiş</string>
+    <string name="settings_home_banner_about">Üstte büyük bir görsel. Kapalıyken ana sayfa takip ettiğin canlı kanallarla açılır</string>
+</resources>

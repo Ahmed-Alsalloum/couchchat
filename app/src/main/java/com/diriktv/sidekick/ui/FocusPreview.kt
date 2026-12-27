@@ -112,7 +112,9 @@ object FocusPreview {
                 .setMaxVideoSize(Int.MAX_VALUE, maxHeight).build()
             val tv = TextureView(act).apply { alpha = 0f }
             // Above the thumbnail, under the LIVE and viewer badges.
-            frame.addView(tv, 1, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+            // As tall as the thumbnail: "match parent" would stretch the frame over the title below it.
+            val height = frame.findViewById<View>(R.id.thumb)?.height?.takeIf { it > 0 } ?: frame.height
+            frame.addView(tv, 1, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height))
             val lowLatency = Prefs(act).lowLatency
             surface = tv
             card = cardView

@@ -48,7 +48,7 @@ internal class ClipUpNext(private val act: PlayerActivity, stage: FrameLayout) {
         textSize = 12f
         letterSpacing = Fmt.spacing(act, 0.1f)
         font(AppFonts.Weight.BOLD)
-        setTextColor(act.getColor(R.color.kick_green))
+        setTextColor(act.getColor(R.color.kick_green_dim))
     }
     private val title = TextView(act).apply {
         textSize = 16f

@@ -83,8 +83,10 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:orientation="horizontal">
+        android:background="@drawable/bg_card_footer"
+        android:duplicateParentState="true"
+        android:orientation="horizontal"
+        android:padding="6dp">
 
         <com.diriktv.sidekick.ui.AspectImageView
             android:id="@+id/avatar"
@@ -96,34 +98,38 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:duplicateParentState="true"
             android:orientation="vertical">
 
             <TextView
                 android:id="@+id/title"
                 android:layout_width="match_parent"
+                android:duplicateParentState="true"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:fontFamily="sans-serif-medium"
                 android:maxLines="1"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/on_focus_primary"
                 android:textSize="13sp" />
 
             <TextView
                 android:id="@+id/channel"
                 android:layout_width="match_parent"
+                android:duplicateParentState="true"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textColor="@color/text_secondary"
+                android:textColor="@color/on_focus_secondary"
                 android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/category"
                 android:layout_width="match_parent"
+                android:duplicateParentState="true"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textColor="@color/kick_green_dim"
+                android:textColor="@color/on_focus_accent"
                 android:textSize="11sp" />
         </LinearLayout>
     </LinearLayout>

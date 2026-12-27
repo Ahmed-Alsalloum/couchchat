@@ -160,7 +160,7 @@
     <string name="settings_card_size_ask">Kartlar küçüldükçe Ana sayfada her satıra daha fazlası sığar.</string>
     <string name="settings_start_page">Başlangıç sayfası</string>
     <string name="settings_start_page_about">Uygulamanın açıldığı sayfa</string>
-    <string name="settings_start_page_ask">Sidekick\'in açılacağı sayfa.</string>
+    <string name="settings_start_page_ask">CouchChat\'in açılacağı sayfa.</string>
     <string name="settings_stream_language">Yayın dili</string>
     <string name="settings_stream_language_about">Ana sayfadaki satırları filtreler</string>
     <string name="settings_stream_language_ask">Ana sayfada bu dildeki yayınlar gösterilir.</string>
@@ -209,10 +209,10 @@
     <string name="settings_page_transitions_about">Sayfalar yan menüde gittiğin yönden kayarak gelir</string>
 
     <!-- ======== Settings: App ======== -->
-    <string name="settings_about">Sidekick hakkında</string>
+    <string name="settings_about">CouchChat hakkında</string>
     <string name="settings_about_about">Resmi olmayan uygulama • Kick ile bağlantılı değil • gizlilik ve lisans</string>
     <string name="settings_check_updates">Güncellemeleri denetle</string>
-    <string name="settings_check_updates_about">Güncellemelerin kaynağı: <xliff:g id="address" example="github.com/DIRIKtv/sidekick">%1$s</xliff:g></string>
+    <string name="settings_check_updates_about">Güncellemelerin kaynağı: <xliff:g id="address" example="github.com/Ahmed-Alsalloum/couchchat">%1$s</xliff:g></string>
     <string name="settings_auto_updates">Otomatik güncellemeler</string>
     <string name="settings_auto_updates_about">Yeni sürümün ne zaman aranıp önerileceği</string>
     <string name="settings_auto_updates_ask">Yeni sürümler uygulamayı açtığında önerilir.</string>
@@ -251,10 +251,10 @@
     <string name="settings_unpair_confirm_about">Sohbet kodunu taramış tüm telefonlar, yeni kodu tarayana kadar çalışmaz.</string>
     <string name="settings_unpair_confirm_button">Eşleşmeleri kaldır</string>
     <string name="settings_unpair_done">Telefon eşleşmeleri kaldırıldı</string>
-    <string name="settings_app_tips">Sidekick <xliff:g id="version" example="1.12.0">%1$s</xliff:g> • Kick için resmi olmayan bir uygulama, Kick ile bağlantılı değildir\nİpuçları: Kanalını açmak için yayının üzerinde OK tuşunu basılı tut (veya ☰ tuşuna bas).\nOynatıcıda: ◀ ▶ sarar (hızlanmak için basılı tut), ▲ ▼ kontrolleri gösterir, ☰ ayarları açar (çoklu izleme, uyku zamanlayıcısı).</string>
+    <string name="settings_app_tips">CouchChat <xliff:g id="version" example="1.12.0">%1$s</xliff:g> • Kick için resmi olmayan bir uygulama, Kick ile bağlantılı değildir\nİpuçları: Kanalını açmak için yayının üzerinde OK tuşunu basılı tut (veya ☰ tuşuna bas).\nOynatıcıda: ◀ ▶ sarar (hızlanmak için basılı tut), ▲ ▼ kontrolleri gösterir, ☰ ayarları açar (çoklu izleme, uyku zamanlayıcısı).</string>
     <string name="about_subtitle">Kick izlemek için ücretsiz, açık kaynaklı TV uygulaması.</string>
     <string name="about_unofficial">Kick ile bağlantılı değil</string>
-    <string name="about_unofficial_about">Sidekick resmi olmayan bir uygulamadır. Kick tarafından yapılmamıştır, onaylanmaz ve desteklenmez. \"Kick\", sahibinin ticari markasıdır. Uygulama, Kick\'in herkese açık web sitesini kullanır; bu site her an değişebilir.</string>
+    <string name="about_unofficial_about">CouchChat resmi olmayan bir uygulamadır. Kick tarafından yapılmamıştır, onaylanmaz ve desteklenmez. \"Kick\", sahibinin ticari markasıdır. Uygulama, Kick\'in herkese açık web sitesini kullanır; bu site her an değişebilir.</string>
     <string name="about_privacy">Gizlilik</string>
     <string name="about_privacy_about">Hesap, reklam veya kullanıcı takibi yok. Kick oturumun bu TV\'de şifrelenmiş olarak kalır ve yalnızca Kick\'e gönderilir. Ayarlar ve izleme geçmişi cihazdan asla çıkmaz.</string>
     <string name="about_privacy_about_reports">Hesap, reklam veya kullanıcı takibi yok. Kick oturumun bu TV\'de şifrelenmiş olarak kalır ve yalnızca Kick\'e gönderilir. Ayarlar ve izleme geçmişi cihazdan asla çıkmaz. Sorun raporları yalnızca Ayarlar → Geri bildirim bölümünden açarsan, orada yazdıkların ise yalnızca Gönder\'e bastığında gönderilir.</string>

@@ -304,7 +304,7 @@ class GridAdapter(
                     if (badgeText != null) {
                         (b as? TextView)?.apply {
                             setText(badgeText)
-                            setTextColor(if (d.claimableCount > 0) 0xFF0B0E0F.toInt() else 0xFFFFFFFF.toInt())
+                            setTextColor(0xFFFFFFFF.toInt())
                             background = android.graphics.drawable.GradientDrawable().apply {
                                 setColor(context.getColor(if (d.claimableCount > 0) R.color.kick_green else R.color.surface3))
                                 cornerRadius = context.dp(4).toFloat()

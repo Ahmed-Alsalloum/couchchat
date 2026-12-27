@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 version=${1:?usage: release-notes.sh <version>}
-repo="DIRIKtv/sidekick"
+repo="Ahmed-Alsalloum/couchchat"
 
 # The lines between "## <version>" and the next "## " heading.
 section=$(awk -v v="$version" '
@@ -27,12 +27,12 @@ $section
 
 ### <img src="$icons/install.png" width="20" height="22" align="top"> Install or update
 
-**Already have Sidekick?** It offers this update the next time you open it, or go to **Settings → Check for updates**.
+**Already have CouchChat?** It offers this update the next time you open it, or go to **Settings → Check for updates**.
 
-**New to Sidekick?** Download **Sidekick.apk** below. On Fire TV, open the Downloader app and enter:
+**New to CouchChat?** Download **CouchChat.apk** below. Or open the Downloader app on the TV and enter:
 
 \`\`\`
-https://github.com/$repo/releases/latest/download/Sidekick.apk
+ahmed-alsalloum.github.io/couchchat/tv.apk
 \`\`\`
 
 Step-by-step setup for Fire TV, Google TV and Android TV is in the [README](https://github.com/$repo#install).

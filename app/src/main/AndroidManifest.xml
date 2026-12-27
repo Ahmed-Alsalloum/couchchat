@@ -11,11 +11,18 @@
     <!-- Publishing the home screen row and Continue watching entries (granted at install). -->
     <uses-permission android:name="com.android.providers.tv.permission.WRITE_EPG_DATA" />
 
+    <!-- Speaking a chat message; asked for the first time the microphone is used. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
     <uses-feature android:name="android.software.leanback" android:required="false" />
 
     <!-- The TV home screen provider, for the "Live on Kick" row and Continue watching. -->
     <queries>
         <provider android:authorities="android.media.tv" />
+        <!-- Voice typing and voice search: Android 11+ hides these unless they're named here. -->
+        <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH" /></intent>
+        <intent><action android:name="android.speech.RecognitionService" /></intent>
     </queries>
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
@@ -79,7 +86,7 @@
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
             android:theme="@style/Theme.Sidekick.Player" />
 
-        <!-- sidekick:// links from the TV home screen. -->
+        <!-- couchchat:// links from the TV home screen. -->
         <activity
             android:name=".ui.LinkActivity"
             android:exported="true"
@@ -88,7 +95,7 @@
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
-                <data android:scheme="sidekick" />
+                <data android:scheme="couchchat" />
             </intent-filter>
         </activity>
 

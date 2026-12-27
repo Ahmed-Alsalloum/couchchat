@@ -128,7 +128,7 @@ object Feedback {
         }
     }
 
-    private const val CLIENT = "sidekick/${BuildConfig.VERSION_NAME}"
+    private const val CLIENT = "couchchat/${BuildConfig.VERSION_NAME}"
 
     /**
      * The whole request: a line about the envelope, a line about its one item, and the item.
@@ -246,7 +246,7 @@ object Feedback {
             Kind.SUGGESTION -> url.addQueryParameter("template", "feature_request.yml")
                 .addQueryParameter("idea", written.cut(MAX_GITHUB))
             Kind.BUG -> {
-                val what = written.ifEmpty { if (crash != null) "Sidekick closed unexpectedly." else "" }.cut(if (crash != null) 500 else MAX_GITHUB)
+                val what = written.ifEmpty { if (crash != null) "CouchChat closed unexpectedly." else "" }.cut(if (crash != null) 500 else MAX_GITHUB)
                 url.addQueryParameter("template", "bug_report.yml")
                     .addQueryParameter("title", if (written.isEmpty() && crash != null) "Crash: ${errorName(crash)}" else "")
                     .addQueryParameter("what", if (crash == null) what else "$what\n\n```\n${crash.cut(MAX_GITHUB - what.length)}\n```")
@@ -259,7 +259,7 @@ object Feedback {
 
     /** "IllegalStateException" from [crashDetails]. */
     private fun errorName(crash: String) = crash.lines().drop(1).firstNotNullOfOrNull { ERROR.matchEntire(it) }
-        ?.groupValues?.get(2)?.substringAfterLast('.') ?: "Sidekick closed"
+        ?.groupValues?.get(2)?.substringAfterLast('.') ?: "CouchChat closed"
 }
 
 /**

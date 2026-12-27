@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Round player buttons: the header card's dark glass and fine outline; solid green with focus. -->
+<!-- Player buttons: dark glass; solid crimson with focus, a dimmer crimson while turned on. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android"
     android:enterFadeDuration="130"
     android:exitFadeDuration="130">
     <item android:state_focused="true">
-        <shape android:shape="oval"><solid android:color="@color/kick_green"/></shape>
+        <shape><solid android:color="@color/kick_green"/><corners android:radius="4dp"/></shape>
     </item>
     <item android:state_activated="true">
-        <shape android:shape="oval"><solid android:color="@color/glass"/><stroke android:width="1.5dp" android:color="#9953FC18"/></shape>
+        <shape><solid android:color="#80CE1B40"/><corners android:radius="4dp"/></shape>
     </item>
     <item>
-        <shape android:shape="oval"><solid android:color="@color/glass"/><stroke android:width="1dp" android:color="@color/glass_edge"/></shape>
+        <shape><solid android:color="@color/glass"/><corners android:radius="4dp"/></shape>
     </item>
 </selector>

@@ -171,7 +171,7 @@
     <string name="settings_card_size_ask">البطاقات الأصغر تتيح عرض عدد أكبر في كل صف من الرئيسية.</string>
     <string name="settings_start_page">صفحة البداية</string>
     <string name="settings_start_page_about">الصفحة التي يفتح عليها التطبيق</string>
-    <string name="settings_start_page_ask">الصفحة التي يفتح عليها Sidekick.</string>
+    <string name="settings_start_page_ask">الصفحة التي يفتح عليها CouchChat.</string>
     <string name="settings_stream_language">لغة البث</string>
     <string name="settings_stream_language_about">تصفية صفوف الرئيسية</string>
     <string name="settings_stream_language_ask">تعرض الرئيسية البثوث بهذه اللغة.</string>
@@ -228,10 +228,10 @@
     <string name="settings_page_transitions_about">تنزلق الصفحات من جهة تنقّلك في القائمة الجانبية</string>
 
     <!-- ======== Settings: App ======== -->
-    <string name="settings_about">حول Sidekick</string>
+    <string name="settings_about">حول CouchChat</string>
     <string name="settings_about_about">تطبيق غير رسمي • لا يتبع Kick • الخصوصية والترخيص</string>
     <string name="settings_check_updates">البحث عن تحديثات</string>
-    <string name="settings_check_updates_about">تأتي التحديثات من <xliff:g id="address" example="github.com/DIRIKtv/sidekick">%1$s</xliff:g></string>
+    <string name="settings_check_updates_about">تأتي التحديثات من <xliff:g id="address" example="github.com/Ahmed-Alsalloum/couchchat">%1$s</xliff:g></string>
     <string name="settings_auto_updates">التحديثات التلقائية</string>
     <string name="settings_auto_updates_about">متى يبحث عن إصدار جديد ويعرضه</string>
     <string name="settings_auto_updates_ask">تُعرض الإصدارات الجديدة عند فتح التطبيق.</string>
@@ -283,11 +283,11 @@
     <string name="settings_unpair_confirm_button">إلغاء الربط</string>
     <string name="settings_unpair_done">تم إلغاء ربط الهواتف</string>
 
-    <string name="settings_app_tips">تطبيق Sidekick <xliff:g id="version" example="1.12.0">%1$s</xliff:g> • غير رسمي لمشاهدة Kick ولا يتبع Kick\nنصائح: الضغط المطوّل على OK (أو زر ☰) على أي بث يفتح قناته.\nفي المشغّل: \u200E◀ ▶\u200E للتقديم والترجيع (مع الاستمرار للتسريع)، ▲ ▼ لإظهار أزرار التحكم، ☰ لفتح الإعدادات (العرض المتعدد، مؤقت النوم).</string>
+    <string name="settings_app_tips">تطبيق CouchChat <xliff:g id="version" example="1.12.0">%1$s</xliff:g> • غير رسمي لمشاهدة Kick ولا يتبع Kick\nنصائح: الضغط المطوّل على OK (أو زر ☰) على أي بث يفتح قناته.\nفي المشغّل: \u200E◀ ▶\u200E للتقديم والترجيع (مع الاستمرار للتسريع)، ▲ ▼ لإظهار أزرار التحكم، ☰ لفتح الإعدادات (العرض المتعدد، مؤقت النوم).</string>
 
     <string name="about_subtitle">تطبيق تلفزيون مجاني ومفتوح المصدر لمشاهدة Kick.</string>
     <string name="about_unofficial">لا يتبع Kick</string>
-    <string name="about_unofficial_about">تطبيق Sidekick غير رسمي. لم يصنعه Kick ولا يعتمده ولا يدعمه. «Kick» علامة تجارية لمالكها. يستخدم التطبيق موقع Kick العام، الذي قد يتغيّر في أي وقت.</string>
+    <string name="about_unofficial_about">تطبيق CouchChat غير رسمي. لم يصنعه Kick ولا يعتمده ولا يدعمه. «Kick» علامة تجارية لمالكها. يستخدم التطبيق موقع Kick العام، الذي قد يتغيّر في أي وقت.</string>
     <string name="about_privacy">الخصوصية</string>
     <string name="about_privacy_about">لا حسابات ولا إعلانات ولا تتبّع. يبقى تسجيل دخولك إلى Kick على هذا التلفزيون مشفّرًا، ولا يُرسل إلا إلى Kick. لا تغادر الإعدادات ولا سجل المشاهدة الجهاز أبدًا.</string>
     <string name="about_privacy_about_reports">لا حسابات ولا إعلانات ولا تتبّع. يبقى تسجيل دخولك إلى Kick على هذا التلفزيون مشفّرًا، ولا يُرسل إلا إلى Kick. لا تغادر الإعدادات ولا سجل المشاهدة الجهاز أبدًا. لا تُرسل تقارير المشكلات إلا إذا فعّلتها من الإعدادات ← الملاحظات، ولا يُرسل ما كتبته هناك إلا عند الضغط على «إرسال».</string>
