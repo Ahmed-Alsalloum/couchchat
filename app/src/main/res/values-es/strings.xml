@@ -220,7 +220,7 @@
     <string name="login_qr_description">Código QR: escanéalo para iniciar sesión en tu teléfono</string>
     <string name="login_no_network">Para iniciar sesión con el teléfono, la TV debe estar conectada por Wi-Fi o Ethernet.</string>
     <string name="login_loading">Cargando <xliff:g id="address">kick.com</xliff:g>…</string>
-    <string name="login_scan">Escanea el código e inicia sesión en tu teléfono.</string>
+    <string name="login_scan">Listo. Elige «Escribir en la TV» o escanea el código con tu teléfono.</string>
     <string name="login_waiting">Recibido. Esperando a que <xliff:g id="address">kick.com</xliff:g> termine de cargar…</string>
     <string name="login_signing_in">Iniciando sesión como <xliff:g id="user" example="ann">%1$s</xliff:g>…</string>
     <string name="login_enter_code">Kick envió un código de verificación a tu correo. Escríbelo en tu teléfono.</string>

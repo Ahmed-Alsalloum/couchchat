@@ -3,6 +3,14 @@
 CouchChat is based on [Sidekick](https://github.com/DIRIKtv/sidekick) 1.12.1 by DIRIKtv. Entries below
 1.0.0 are Sidekick's own history.
 
+## 1.1.0 · December 27, 2026
+
+- **Sign-in no longer hangs:** it uses a much lighter kick.com page, moves on by itself when something is stuck, and always says what's wrong. If Kick wants something only you can do, its page comes to the front
+- **Categories for you:** a row on Home with the categories you watch first, then the most watched ones
+- **Category pages:** the top streamers in your language in one row, the top ones worldwide in the next
+- **Your language from the start:** streams follow the TV's language until you pick one in Settings
+- **Fixed a freeze** of several seconds when opening a channel with a lot of 7TV emotes
+
 ## 1.0.0 · December 27, 2026
 
 - **Write in chat with the remote:** the pencil button in the player, or hold OK while watching

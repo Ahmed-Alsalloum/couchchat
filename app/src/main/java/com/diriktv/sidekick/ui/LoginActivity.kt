@@ -44,7 +44,17 @@ class LoginActivity : FragmentActivity() {
     private var y = 0f
     private var checking = false
     private var lastTried: String? = null
-    private var autoOpened = false
+    /** Failed looks at the account behind a finished login, and when the next one is due. */
+    private var checkFailures = 0
+    private var nextCheck = 0L
+    /** Which of [PAGES] is loading, and since when. */
+    private var pageIndex = 0
+    private var pageSince = 0L
+    private var pointed = false
+    /** kick.com was brought forward by itself, for something only the viewer can do there. */
+    private var handedOver = false
+    /** The message showing says why the last login failed: a page that's ready again doesn't replace it. */
+    private var keepError = false
     private var signedIn = false
 
     private var server: PairingServer? = null
@@ -58,13 +68,34 @@ class LoginActivity : FragmentActivity() {
     private var typing: android.app.Dialog? = null
 
     companion object {
+        /**
+         * Where sign-in happens: a plain text page of kick.com's with the same Log in button. The
+         * home page brings a video player and dozens of ads, which a TV can take minutes over.
+         */
+        private val PAGES = listOf("https://kick.com/community-guidelines", "https://kick.com/", "https://kick.com/community-guidelines")
+        /** How long a page gets to show its login form before the next one is tried. */
+        private const val LOAD_MS = 35_000L
+        /** How long Kick gets to answer a login or a code. */
+        private const val ANSWER_MS = 25_000L
+
+        /** Ads, trackers and video: never needed to sign in, and most of what the page loads. */
+        private val SKIPPED_HOSTS = listOf(
+            "doubleclick.net", "googlesyndication.com", "googletagmanager.com", "googletagservices.com", "google-analytics.com",
+            "adtrafficquality.google", "amazon-adsystem.com", "criteo.com", "criteo.net", "tiktok.com", "tiktokw.us", "facebook.com",
+            "facebook.net", "quora.com", "datadoghq.com", "datadoghq-browser-agent.com", "useinsider.com", "yahoo.com", "id5-sync.com",
+            "rtbhouse.com", "creativecdn.com", "pubmatic.com", "rubiconproject.com", "adnxs.com", "mux.com", "live-video.net",
+        )
+
+        /**
+         * Presses kick.com's Log in button while its form isn't showing, every few seconds until it
+         * is. A TV's page is 960 px wide, where Kick hides the button; pressing it works all the same.
+         */
         private const val OPEN_LOGIN_JS = """
-            (function(){var n=0;var t=setInterval(function(){
-              var f=document.querySelector('input[name="emailOrUsername"]');
-              if((f&&f.offsetParent!==null)||++n>90){clearInterval(t);return;}
-              var b=document.querySelector('[data-testid="login"]');
-              if(b&&b.offsetParent!==null){b.click();}
-            },1000);})();"""
+            (function(){var f=document.querySelector('input[name="emailOrUsername"]');
+              if((f&&f.offsetParent!==null)||Date.now()-(window.__kopen||0)<4000)return;
+              var all=[].slice.call(document.querySelectorAll('[data-testid="login"]'));
+              var b=all.filter(function(x){return x.offsetParent!==null})[0]||all[0];
+              if(b){window.__kopen=Date.now();b.click();}})();"""
 
         private const val FIRST_FIELD_JS = """
             (function(){var i=document.querySelector('input[name="emailOrUsername"]');
@@ -81,8 +112,12 @@ class LoginActivity : FragmentActivity() {
                 ||i.inputMode==='numeric'||i.maxLength===1||i.maxLength===6;});
               var err=[].slice.call(document.querySelectorAll('[role=alert],[class*="error"],[class*="danger"],[class*="destructive"]'))
                 .filter(vis).map(function(e){return e.textContent.trim()}).filter(function(t){return t&&t.length<200})[0]||'';
+              if(!err){var bad=document.querySelector('[aria-invalid="true"]');var msg=bad&&bad.form&&bad.form.querySelector('[id$="-form-item-message"]');
+                if(vis(msg))err=msg.textContent.trim();}
+              var puzzle=[].slice.call(document.querySelectorAll('iframe[src*="bframe"],iframe[src*="challenges.cloudflare.com"]')).some(function(e){
+                var q=e.getBoundingClientRect();return q.width>150&&q.height>150&&q.top>-50&&getComputedStyle(e).visibility!=='hidden';});
               if(window.__kerr){err=window.__kerr;window.__kerr='';}
-              return JSON.stringify({form:vis(f),code:code.length>0,error:err});})();"""
+              return JSON.stringify({form:vis(f),code:code.length>0,error:err,puzzle:puzzle||/^just a moment/i.test(document.title)});})();"""
 
         /** Sets a React-controlled input's value so the page notices it. */
         private const val SET_VALUE_FN = """
@@ -113,6 +148,8 @@ class LoginActivity : FragmentActivity() {
         web = WebView(this)
         web.settings.javaScriptEnabled = true
         web.settings.domStorageEnabled = true
+        // The page works out of sight, so its pictures can wait until somebody looks at it.
+        web.settings.blockNetworkImage = true
         web.isFocusable = true
         web.isFocusableInTouchMode = true
         web.webViewClient = object : WebViewClient() {
@@ -125,12 +162,18 @@ class LoginActivity : FragmentActivity() {
             @Suppress("OVERRIDE_DEPRECATION")
             override fun shouldOverrideUrlLoading(view: WebView, url: String): Boolean = !isAllowedHost(android.net.Uri.parse(url))
 
-            override fun onPageFinished(view: WebView, url: String) {
-                if (autoOpened) return
-                autoOpened = true
-                // Open kick.com's login dialog for the viewer, then park the pointer on the first field.
-                view.evaluateJavascript(OPEN_LOGIN_JS, null)
-                pointAtFirstField(attempt = 0)
+            override fun shouldInterceptRequest(view: WebView, request: android.webkit.WebResourceRequest): android.webkit.WebResourceResponse? {
+                val host = request.url.host?.lowercase() ?: return null
+                val skip = !request.isForMainFrame && SKIPPED_HOSTS.any { host == it || host.endsWith(".$it") }
+                return if (skip) android.webkit.WebResourceResponse("text/plain", "utf-8", java.io.ByteArrayInputStream(ByteArray(0))) else null
+            }
+
+            override fun onReceivedError(view: WebView, request: android.webkit.WebResourceRequest, error: android.webkit.WebResourceError) {
+                if (!request.isForMainFrame || signedIn) return
+                formReady = false
+                setStatus("error", getString(R.string.login_offline))
+                // Try again shortly rather than waiting out the whole time limit.
+                pageSince = SystemClock.elapsedRealtime() - LOAD_MS + 5000
             }
         }
         CookieManager.getInstance().setAcceptCookie(true)
@@ -149,7 +192,7 @@ class LoginActivity : FragmentActivity() {
             // With the page in front, Back steps back through it and then returns to the QR code.
             when {
                 !webShown -> finish()
-                web.canGoBack() && web.url?.trimEnd('/') != "https://kick.com" -> web.goBack()
+                web.canGoBack() && web.url?.trimEnd('/') !in PAGES.map { it.trimEnd('/') } -> web.goBack()
                 else -> showWeb(false)
             }
         }
@@ -159,7 +202,8 @@ class LoginActivity : FragmentActivity() {
         }
         findViewById<TextView>(R.id.openKick).setOnClickListener { showWeb(true) }
         startPairing()
-        web.loadUrl("https://kick.com/")
+        window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        openPage(0)
         ui.postDelayed(poll, 1500)
     }
 
@@ -169,6 +213,44 @@ class LoginActivity : FragmentActivity() {
         server?.stop()
         web.destroy()
         super.onDestroy()
+    }
+
+    private fun openPage(index: Int) {
+        pageIndex = index
+        pageSince = SystemClock.elapsedRealtime()
+        formReady = false
+        web.loadUrl(PAGES[index])
+    }
+
+    /** No login form yet: press the button for it, move on to another page in time, and say so when none works. */
+    private fun waitForForm() {
+        if (webShown) return
+        web.evaluateJavascript(OPEN_LOGIN_JS, null)
+        val waited = SystemClock.elapsedRealtime() - pageSince
+        when {
+            waited > LOAD_MS && pageIndex < PAGES.lastIndex -> openPage(pageIndex + 1)
+            waited > LOAD_MS -> {
+                pendingLogin = null
+                val version = webViewVersion()?.substringBefore('.') ?: "?"
+                setStatus("error", getString(R.string.login_no_form, version))
+                openPage(0) // and keep trying
+            }
+            waited > 12_000 && state == "loading" -> setStatus("loading", getString(R.string.login_slow))
+        }
+    }
+
+    private fun webViewVersion(): String? =
+        if (android.os.Build.VERSION.SDK_INT >= 26) WebView.getCurrentWebViewPackage()?.versionName
+        else runCatching { packageManager.getPackageInfo("com.google.android.webview", 0).versionName }.getOrNull()
+
+    /** Brings kick.com forward by itself, for something only the viewer can do there. */
+    private fun handOver(message: Int) {
+        setStatus("error", getString(message))
+        if (handedOver || webShown) return
+        handedOver = true
+        typing?.dismiss()
+        showWeb(true)
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show()
     }
 
     // region phone pairing
@@ -259,6 +341,8 @@ class LoginActivity : FragmentActivity() {
 
     private fun onPhoneCredentials(user: String, password: String) {
         pendingLogin = user to password
+        handedOver = false
+        keepError = false
         if (formReady) submitPending() else setStatus("working", getString(R.string.login_waiting))
     }
 
@@ -304,12 +388,16 @@ class LoginActivity : FragmentActivity() {
         }
     }
 
+    /** A code was handed to the page and its answer isn't known yet. */
+    private var codeSent = false
+
     private fun onPhoneCode(code: String) {
         if (!onKick(web.url)) {
             setStatus("error", getString(R.string.login_code_wrong_page))
             return
         }
         workingSince = System.currentTimeMillis()
+        codeSent = true
         setStatus("working", getString(R.string.login_checking_code))
         web.evaluateJavascript(
             SET_VALUE_FN + """
@@ -319,8 +407,11 @@ class LoginActivity : FragmentActivity() {
                 return vis(i)&&['hidden','checkbox','password','search'].indexOf(i.type)<0&&i.name!=='emailOrUsername';});
               if(!ins.length)return 'missing';
               var boxes=ins.filter(function(i){return i.maxLength===1});
-              if(boxes.length>1){boxes.forEach(function(b,n){__kset(b,c.charAt(n)||'')});}else{__kset(ins[0],c);}
-              setTimeout(function(){__ksubmit(boxes.length>1?boxes[boxes.length-1]:ins[0])},300);return 'ok';})();""",
+              var box=boxes.length>1?boxes[boxes.length-1]:ins[0];
+              if(boxes.length>1){boxes.forEach(function(b,n){__kset(b,c.charAt(n)||'')});}else{__kset(box,c);}
+              // The page sends a complete code by itself; pressing the button too would use it twice.
+              setTimeout(function(){if(box.isConnected&&!box.disabled&&!window.__kerr)__ksubmit(box)},c.length===box.maxLength||boxes.length>1?3000:300);
+              return 'ok';})();""",
             null,
         )
     }
@@ -338,21 +429,29 @@ class LoginActivity : FragmentActivity() {
         web.evaluateJavascript(PROBE_JS) { raw ->
             val json = runCatching { JSONObject(JSONObject("{\"v\":$raw}").getString("v")) }.getOrNull() ?: return@evaluateJavascript
             val error = json.optString("error")
+            // The login went through and the account behind it is being looked up.
+            if (checkFailures > 0 || checking) return@evaluateJavascript
+            val working = state == "working" && pendingLogin == null
+            val waited = System.currentTimeMillis() - workingSince
             when {
-                json.optBoolean("code") -> if (state != "code" || System.currentTimeMillis() - workingSince > 4000) {
-                    val first = state != "code"
-                    setStatus("code", getString(if (typedHere) R.string.tv_login_code_sent else R.string.login_enter_code))
+                json.optBoolean("code") -> if (state != "code" && (state != "working" || waited > 5000 || !codeSent)) {
+                    val first = !codeSent
+                    codeSent = false
+                    setStatus("code", if (!first && error.isNotBlank()) error
+                        else getString(if (typedHere) R.string.tv_login_code_sent else R.string.login_enter_code))
                     if (first && typedHere && !webShown) typeCode()
                 }
-                state == "working" && error.isNotBlank() -> setStatus("error", error)
+                working && error.isNotBlank() -> setStatus("error", error)
+                json.optBoolean("puzzle") -> handOver(R.string.login_puzzle)
+                working && waited > ANSWER_MS -> handOver(R.string.login_no_answer)
                 json.optBoolean("form") -> {
+                    val wasReady = formReady
                     formReady = true
+                    if (!pointed) { pointed = true; pointAtFirstField(attempt = 0) }
                     if (pendingLogin != null) submitPending()
-                    else if (state == "loading") setStatus("ready", getString(R.string.login_scan))
-                    else if (state == "working" && System.currentTimeMillis() - workingSince > 20_000) {
-                        setStatus("error", getString(R.string.login_security_check))
-                    }
+                    else if (state == "loading" || (!wasReady && !keepError)) setStatus("ready", getString(R.string.login_scan))
                 }
+                !working && state != "code" -> waitForForm()
             }
         }
     }
@@ -363,6 +462,7 @@ class LoginActivity : FragmentActivity() {
 
     private fun showWeb(show: Boolean) {
         webShown = show
+        if (show) web.settings.blockNetworkImage = false else pageSince = SystemClock.elapsedRealtime()
         pairPanel.visibility = if (show) android.view.View.GONE else android.view.View.VISIBLE
         cursor.visibility = if (show) android.view.View.VISIBLE else android.view.View.INVISIBLE
         if (show) web.requestFocus() else findViewById<android.view.View>(R.id.typeHere).requestFocus()
@@ -433,7 +533,7 @@ class LoginActivity : FragmentActivity() {
     // endregion
 
     private fun checkCookie() {
-        if (checking || signedIn) return
+        if (checking || signedIn || SystemClock.elapsedRealtime() < nextCheck) return
         val cookies = CookieManager.getInstance().getCookie("https://kick.com") ?: return
         val raw = cookies.split(';').map { it.trim() }
             .firstOrNull { it.startsWith("session_token=") }?.substringAfter('=') ?: return
@@ -441,18 +541,50 @@ class LoginActivity : FragmentActivity() {
         if (token.isBlank() || token == lastTried) return
         checking = true
         lifecycleScope.launch {
-            val me = runCatching { KickApi.me(token) }.getOrNull()
+            val answer = KickApi.account(token)
             checking = false
-            lastTried = token
-            if (me != null) {
-                signedIn = true
-                Follows.signIn(this@LoginActivity, token, me.first, me.second)
-                setStatus("done", getString(R.string.login_done, me.first))
-                Toast.makeText(this@LoginActivity, getString(R.string.signed_in_as, me.first), Toast.LENGTH_LONG).show()
-                setResult(RESULT_OK)
-                // Give the phone a moment to see the success message before the server stops.
-                ui.postDelayed({ finish() }, 3000)
+            val me = answer.account
+            when {
+                me != null -> onSignedIn(token, me.first, me.second)
+                // Left over from an earlier sign-in that has since ended: not this one.
+                // (Kick answers an ended session with either a 401 or an empty account.)
+                (answer.code == 401 || answer.code == 200) && state != "working" && checkFailures == 0 -> forget(token)
+                else -> {
+                    // Logged in, but the account didn't come back: that may well pass, so keep asking.
+                    checkFailures++
+                    nextCheck = SystemClock.elapsedRealtime() + (2000L * checkFailures).coerceAtMost(10_000)
+                    if (checkFailures < 6) {
+                        setStatus("working", getString(R.string.login_checking_account, answer.code))
+                    } else {
+                        checkFailures = 0
+                        forget(token)
+                        setStatus("error", getString(R.string.login_account_failed, answer.code))
+                        keepError = true
+                        openPage(0)
+                    }
+                }
             }
         }
+    }
+
+    /** Drops a session that doesn't work, so kick.com shows its login form again. */
+    private fun forget(token: String) {
+        lastTried = token
+        val cookies = CookieManager.getInstance()
+        for (domain in listOf("", "; Domain=.kick.com")) {
+            cookies.setCookie("https://kick.com", "session_token=; Path=/$domain; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Secure")
+        }
+    }
+
+    private fun onSignedIn(token: String, name: String, avatar: String?) {
+        signedIn = true
+        typing?.dismiss()
+        Follows.signIn(this, token, name, avatar)
+        CookieManager.getInstance().flush()
+        setStatus("done", getString(R.string.login_done, name))
+        Toast.makeText(this, getString(R.string.signed_in_as, name), Toast.LENGTH_LONG).show()
+        setResult(RESULT_OK)
+        // Give the phone a moment to see the success message before the server stops.
+        ui.postDelayed({ finish() }, 3000)
     }
 }

@@ -30,4 +30,13 @@
     <string name="tv_login_code_sent">O Kick enviou um código para seu e-mail. Digite aqui.</string>
     <string name="settings_home_banner">Banner em destaque no Início</string>
     <string name="settings_home_banner_about">Uma imagem grande no topo. Sem ele, o Início abre com os canais ao vivo que você segue</string>
+    <string name="home_categories">Categorias para você</string>
+    <string name="category_worldwide">Mais vistos • Mundo</string>
+    <string name="login_slow">O kick.com está demorando. Ainda tentando…</string>
+    <string name="login_offline">Não foi possível abrir o kick.com. Confira a internet da TV; tentando de novo…</string>
+    <string name="login_no_form">O login do kick.com não abriu. Atualize o “Android System WebView” na Play Store (versão atual: %1$s) e tente de novo.</string>
+    <string name="login_no_answer">A Kick não respondeu. Esta é a página dela: termine aqui com o controle ou aperte VOLTAR.</string>
+    <string name="login_puzzle">A Kick quer confirmar que você é uma pessoa. Conclua aqui com o controle.</string>
+    <string name="login_checking_account">Login feito. Buscando sua conta na Kick… (%1$d)</string>
+    <string name="login_account_failed">A Kick aceitou o login, mas não enviou sua conta (%1$d). Tente mais uma vez.</string>
 </resources>

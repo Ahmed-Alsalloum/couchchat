@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.annotation.StringRes
 import com.diriktv.sidekick.R
+import com.diriktv.sidekick.ui.Languages
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -48,8 +49,9 @@ class Prefs(context: Context) {
 
     private val sp: SharedPreferences = context.getSharedPreferences("sidekick", Context.MODE_PRIVATE)
 
+    /** The language to watch in; "" for all. Until one is picked it's the TV's own, where Kick has that one. */
     var language: String
-        get() = sp.getString("language", "en") ?: "en"
+        get() = sp.getString("language", null) ?: Languages.ofDevice() ?: "en"
         set(v) = sp.edit().putString("language", v).apply()
 
     /** Preferred max video height; 0 = automatic. */

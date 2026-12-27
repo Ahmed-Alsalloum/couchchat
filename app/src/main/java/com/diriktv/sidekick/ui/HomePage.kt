@@ -76,15 +76,17 @@ class HomePage(private val act: FragmentActivity) : MainPage {
     private val rowListHeight: Int by lazy { rowHeight(cardWidth) }
     private val bigRowHeight: Int by lazy { rowHeight(bigWidth) }
 
-    private fun rowHeight(width: Int): Int {
-        val probe = FrameLayout(act).inflate(R.layout.item_stream_card)
+    private fun rowHeight(width: Int): Int = act.streamRowHeight(width)
+    /** Category covers: a tall picture plus two lines. */
+    private val coverRowHeight: Int by lazy {
+        val probe = FrameLayout(act).inflate(R.layout.item_category_card)
+        probe.findViewById<AspectImageView>(R.id.banner).ratio = 4f / 3f
         val lp = probe.layoutParams as ViewGroup.MarginLayoutParams
         probe.measure(
-            View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(cardWidth * 3 / 5, View.MeasureSpec.EXACTLY),
             View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
         )
-        // The extra leaves room for titles in scripts with taller letters (Arabic, Japanese).
-        return probe.measuredHeight + lp.topMargin + lp.bottomMargin + act.dp(16 + 8)
+        probe.measuredHeight + lp.topMargin + lp.bottomMargin + act.dp(24)
     }
     /** The round channel cards (Recently watched) are taller than a stream card: avatar plus two lines. */
     private val circleRowHeight: Int by lazy {
@@ -125,6 +127,8 @@ class HomePage(private val act: FragmentActivity) : MainPage {
         val circles: Boolean = false,
         /** Bigger cards: the row Home opens on. */
         val big: Boolean = false,
+        /** Category covers rather than stream cards. */
+        val covers: Boolean = false,
         val loader: suspend (String?) -> Page<GridItem>,
     ) {
         var cursor: String? = null
@@ -219,7 +223,7 @@ class HomePage(private val act: FragmentActivity) : MainPage {
             holder.itemView.visibility = if (row.empty) View.INVISIBLE else View.VISIBLE
             holder.itemView.findViewById<TextView>(R.id.rowTitle).text = row.title
             val rv = holder.itemView.findViewById<RecyclerView>(R.id.rowList)
-            val height = if (row.circles) circleRowHeight else if (row.big) bigRowHeight else rowListHeight
+            val height = if (row.covers) coverRowHeight else if (row.circles) circleRowHeight else if (row.big) bigRowHeight else rowListHeight
             if (rv.layoutParams.height != height) rv.layoutParams = rv.layoutParams.apply { this.height = height }
             rv.adapter = row.adapter
             rv.layoutManager?.onRestoreInstanceState(row.scrollState)
@@ -547,7 +551,7 @@ class HomePage(private val act: FragmentActivity) : MainPage {
                 val lang = prefs.language.ifEmpty { null }
 
                 val liveFollowsJob = async { runCatching { Follows.liveNow(act) }.getOrDefault(emptyList()) }
-                val categoriesJob = async { runCatching { KickApi.categories(1, 8).items } }
+                val categoriesJob = async { runCatching { KickApi.categories(1, 32).items } }
                 val topJob = async { runCatching { KickApi.livestreams(language = lang, limit = 24) } }
 
                 val liveFollows = liveFollowsJob.await()
@@ -579,6 +583,12 @@ class HomePage(private val act: FragmentActivity) : MainPage {
                     val ready = if (cursor == null) firstTop.also { firstTop = null } else null
                     (ready ?: KickApi.livestreams(cursor = cursor, language = lang)).asCards()
                 }
+                val suggested = CategoryPicks.suggest(
+                    categoriesResult.getOrDefault(emptyList()).filterNot { prefs.isHiddenCategory(it.name) },
+                    watched = prefs.history.mapNotNull { it.category }, followed = liveFollows.mapNotNull { it.category })
+                if (suggested.isNotEmpty()) {
+                    newRows += Row("categories", act.getString(R.string.home_categories), covers = true) { Page(suggested.map { GridItem.Cat(it) }, null) }
+                }
                 if (lang != null) {
                     newRows += Row("top_all", topTitle("")) { KickApi.livestreams(cursor = it).asCards() }
                 }
@@ -586,7 +596,7 @@ class HomePage(private val act: FragmentActivity) : MainPage {
                     val page = KickApi.clips(cursor = cursor, time = "day")
                     Page(page.items.map { GridItem.Clip(it) }, page.next)
                 }
-                for (cat in categoriesResult.getOrDefault(emptyList()).filterNot { prefs.isHiddenCategory(it.name) }) {
+                for (cat in suggested.take(8)) {
                     newRows += Row("category:${cat.id}", cat.name) { KickApi.livestreams(cursor = it, categoryId = cat.id, language = lang).asCards() }
                 }
 
@@ -697,6 +707,12 @@ object Languages {
         "ru" to R.string.language_ru, "pl" to R.string.language_pl, "nl" to R.string.language_nl,
         "ja" to R.string.language_ja, "ko" to R.string.language_ko,
     )
+
+    /** The language the TV (or this app, in Android's settings) is set to, or null when Kick has no filter for it. */
+    fun ofDevice(): String? = java.util.Locale.getDefault().language.takeIf { code -> code.isNotEmpty() && all.any { it.first == code } }
+
+    /** The language whose row leads a category page: the one picked in Settings, else the TV's. */
+    fun mine(c: android.content.Context): String? = com.diriktv.sidekick.data.Prefs(c).language.ifEmpty { ofDevice() }
 
     fun label(c: android.content.Context, code: String): String =
         all.firstOrNull { it.first == code }?.let { c.getString(it.second) } ?: code

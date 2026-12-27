@@ -220,7 +220,7 @@
     <string name="login_qr_description">QR code: escaneie para entrar pelo celular</string>
     <string name="login_no_network">Para entrar pelo celular, a TV precisa estar no Wi-Fi ou no cabo de rede.</string>
     <string name="login_loading">Carregando <xliff:g id="address">kick.com</xliff:g>…</string>
-    <string name="login_scan">Escaneie o código e entre pelo celular.</string>
+    <string name="login_scan">Pronto. Escolha “Digitar na TV” ou escaneie o código com o celular.</string>
     <string name="login_waiting">Recebido. Esperando <xliff:g id="address">kick.com</xliff:g> terminar de carregar…</string>
     <string name="login_signing_in">Entrando como <xliff:g id="user" example="ann">%1$s</xliff:g>…</string>
     <string name="login_enter_code">A Kick mandou um código de verificação para o seu e-mail. Digite o código no celular.</string>

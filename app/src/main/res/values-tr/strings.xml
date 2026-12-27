@@ -201,7 +201,7 @@
     <string name="login_qr_description">QR kod: telefonunda giriş yapmak için tara</string>
     <string name="login_no_network">Telefonla giriş için TV\'nin Wi-Fi veya Ethernet ağına bağlı olması gerekir.</string>
     <string name="login_loading"><xliff:g id="address">kick.com</xliff:g> yükleniyor…</string>
-    <string name="login_scan">Kodu tara ve telefonunda giriş yap.</string>
+    <string name="login_scan">Hazır. “TV\'de yaz” seçeneğini seç ya da kodu telefonunla tara.</string>
     <string name="login_waiting">Tamamdır, <xliff:g id="address">kick.com</xliff:g> sayfasının yüklenmesi bekleniyor…</string>
     <string name="login_signing_in"><xliff:g id="user" example="ann">%1$s</xliff:g> olarak giriş yapılıyor…</string>
     <string name="login_enter_code">Kick e-postana bir doğrulama kodu gönderdi. Kodu telefonunda gir.</string>

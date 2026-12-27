@@ -30,4 +30,13 @@
     <string name="tv_login_code_sent">أرسل Kick رمزًا إلى بريدك الإلكتروني. أدخله هنا.</string>
     <string name="settings_home_banner">لافتة كبيرة في الرئيسية</string>
     <string name="settings_home_banner_about">صورة كبيرة في الأعلى. عند إيقافها تبدأ الرئيسية بالقنوات المباشرة التي تتابعها</string>
+    <string name="home_categories">فئات مقترحة لك</string>
+    <string name="category_worldwide">الأكثر مشاهدة • عالميًا</string>
+    <string name="login_slow">‏kick.com بطيء في التحميل. ما زلنا نحاول…</string>
+    <string name="login_offline">تعذّر الوصول إلى kick.com. تحقق من إنترنت التلفزيون، سنحاول مجددًا…</string>
+    <string name="login_no_form">لم تفتح صفحة تسجيل الدخول في kick.com. حدّث «Android System WebView» من متجر Play (الإصدار الحالي %1$s) ثم أعد المحاولة.</string>
+    <string name="login_no_answer">لم يرد Kick. هذه صفحته: أكمل هنا بجهاز التحكم أو اضغط رجوع للعودة.</string>
+    <string name="login_puzzle">يريد Kick التأكد من أنك لست روبوتًا. أكمل التحقق هنا بجهاز التحكم.</string>
+    <string name="login_checking_account">تم تسجيل الدخول. جارٍ جلب حسابك من Kick… (%1$d)</string>
+    <string name="login_account_failed">قبل Kick تسجيل الدخول لكنه لم يرسل حسابك (%1$d). حاول مرة أخرى.</string>
 </resources>

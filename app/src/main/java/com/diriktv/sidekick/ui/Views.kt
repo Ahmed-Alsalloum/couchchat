@@ -525,3 +525,15 @@ class FocusWeightTextView @JvmOverloads constructor(context: Context, attrs: Att
         typeface = AppFonts.get(context, if (want) AppFonts.Weight.MEDIUM else AppFonts.Weight.REGULAR)
     }
 }
+
+/** How tall a row of stream cards [width] wide has to be, focus zoom included. */
+fun Context.streamRowHeight(width: Int): Int {
+    val probe = android.widget.FrameLayout(this).inflate(R.layout.item_stream_card)
+    val lp = probe.layoutParams as ViewGroup.MarginLayoutParams
+    probe.measure(
+        View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+        View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+    )
+    // The extra leaves room for titles in scripts with taller letters (Arabic, Japanese).
+    return probe.measuredHeight + lp.topMargin + lp.bottomMargin + dp(16 + 8)
+}

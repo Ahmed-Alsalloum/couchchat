@@ -31,23 +31,24 @@ object SevenTv {
      * Emotes for the Kick user [kickUserId]; the channel's own set wins over globals with the same
      * name. Only answers are cached: a failed request leaves the last good set (or none) and is
      * tried again next time, so one hiccup doesn't switch a channel's 7TV emotes off.
+     * Big sets are megabytes of JSON, so all of it happens off the main thread.
      */
-    suspend fun emotes(kickUserId: Int): Map<String, String> {
+    suspend fun emotes(kickUserId: Int): Map<String, String> = withContext(Dispatchers.Default) {
         val g = global?.takeIf { it.fresh }?.emotes
-            ?: runCatching { parseSet(fetch("https://7tv.io/v3/emote-sets/global")) }.getOrNull()
+            ?: runCatching { parseSet(JSONObject(fetch("https://7tv.io/v3/emote-sets/global"))) }.getOrNull()
                 ?.also { global = Cached(System.currentTimeMillis(), it) }
             ?: global?.emotes.orEmpty()
-        if (kickUserId <= 0) return g
+        if (kickUserId <= 0) return@withContext g
         val cached = channels[kickUserId]
         val own = cached?.takeIf { it.fresh }?.emotes ?: run {
             val result = runCatching {
                 JSONObject(fetch("https://7tv.io/v3/users/kick/$kickUserId")).optJSONObject("emote_set")
-                    ?.let { parseSet(it.toString()) }.orEmpty()
+                    ?.let { parseSet(it) }.orEmpty()
             }
             val fetched = result.getOrNull() ?: if (result.exceptionOrNull() is NoSet) emptyMap() else null
             fetched?.also { channels[kickUserId] = Cached(System.currentTimeMillis(), it) } ?: cached?.emotes.orEmpty()
         }
-        return g + own
+        g + own
     }
 
     private suspend fun fetch(url: String): String = withContext(Dispatchers.IO) {
@@ -58,8 +59,8 @@ object SevenTv {
         }
     }
 
-    private fun parseSet(json: String): Map<String, String> {
-        val arr = JSONObject(json).optJSONArray("emotes") ?: JSONArray()
+    private fun parseSet(set: JSONObject): Map<String, String> {
+        val arr = set.optJSONArray("emotes") ?: JSONArray()
         val out = HashMap<String, String>()
         for (i in 0 until arr.length()) {
             val e = arr.optJSONObject(i) ?: continue

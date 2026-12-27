@@ -30,4 +30,13 @@
     <string name="tv_login_code_sent">Kick e-postana bir kod gönderdi. Buraya gir.</string>
     <string name="settings_home_banner">Ana sayfada büyük afiş</string>
     <string name="settings_home_banner_about">Üstte büyük bir görsel. Kapalıyken ana sayfa takip ettiğin canlı kanallarla açılır</string>
+    <string name="home_categories">Sana özel kategoriler</string>
+    <string name="category_worldwide">En çok izlenen • Dünya</string>
+    <string name="login_slow">kick.com yavaş yükleniyor. Hâlâ deneniyor…</string>
+    <string name="login_offline">kick.com açılamadı. TV\'nin internetini kontrol et; yeniden deneniyor…</string>
+    <string name="login_no_form">kick.com girişi açılmadı. Play Store\'dan “Android System WebView” uygulamasını güncelle (şu anki sürüm %1$s), sonra tekrar dene.</string>
+    <string name="login_no_answer">Kick yanıt vermedi. Bu onun sayfası: kumandayla burada tamamla veya GERİ tuşuna bas.</string>
+    <string name="login_puzzle">Kick robot olmadığını doğrulamak istiyor. Kumandayla burada tamamla.</string>
+    <string name="login_checking_account">Giriş yapıldı. Hesabın Kick\'ten alınıyor… (%1$d)</string>
+    <string name="login_account_failed">Kick girişi kabul etti ama hesabını göndermedi (%1$d). Lütfen bir kez daha dene.</string>
 </resources>

@@ -200,7 +200,10 @@ class GridAdapter(
         if (viewType == 2 && cardWidthPx != null) {
             v.layoutParams = v.layoutParams.apply { width = cardWidthPx * 3 / 4 }
         }
-        if (viewType == 3) v.findViewById<AspectImageView>(R.id.banner).ratio = 4f / 3f
+        if (viewType == 3) {
+            v.findViewById<AspectImageView>(R.id.banner).ratio = 4f / 3f
+            if (cardWidthPx != null) v.layoutParams = v.layoutParams.apply { width = cardWidthPx * 3 / 5 }
+        }
         // Clip images to the rounded card so corners don't poke out under the focus outline.
         v.findViewById<View?>(R.id.thumbFrame)?.clipToOutline = true
         (v.findViewById<View?>(R.id.banner)?.parent as? View)?.clipToOutline = true

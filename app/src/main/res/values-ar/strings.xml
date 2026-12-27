@@ -231,7 +231,7 @@
     <string name="login_qr_description">رمز QR للمسح وتسجيل الدخول من الهاتف</string>
     <string name="login_no_network">لتسجيل الدخول بالهاتف، يجب أن يكون التلفزيون متصلًا بشبكة Wi-Fi أو Ethernet.</string>
     <string name="login_loading">جارٍ تحميل <xliff:g id="address">kick.com</xliff:g>…</string>
-    <string name="login_scan">يمكنك مسح الرمز وتسجيل الدخول من هاتفك.</string>
+    <string name="login_scan">جاهز. اختر «اكتبها على التلفزيون» أو امسح الرمز بهاتفك.</string>
     <string name="login_waiting">وصلت البيانات، بانتظار اكتمال تحميل <xliff:g id="address">kick.com</xliff:g>…</string>
     <string name="login_signing_in">جارٍ تسجيل الدخول باسم <xliff:g id="user" example="ann">%1$s</xliff:g>…</string>
     <string name="login_enter_code">أرسل Kick رمز تحقق إلى بريدك الإلكتروني. يُرجى إدخاله على هاتفك.</string>

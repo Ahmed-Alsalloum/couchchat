@@ -2,88 +2,129 @@ package com.diriktv.sidekick.ui
 
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.diriktv.sidekick.R
 import com.diriktv.sidekick.data.KickApi
-import com.diriktv.sidekick.data.Prefs
+import com.diriktv.sidekick.data.LiveStream
+import com.diriktv.sidekick.data.Page
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 
-/** All live streams in one category, most watched first. */
+/** One category's live streams, most watched first: a row in the viewer's language, then one for the whole world. */
 class CategoryActivity : FragmentActivity() {
     companion object {
         const val EXTRA_ID = "id"
         const val EXTRA_NAME = "name"
+        private const val CARD_DP = 250
     }
 
-    private lateinit var adapter: GridAdapter
-    private lateinit var list: RecyclerView
     private lateinit var status: TextView
     private lateinit var progress: View
+    private lateinit var column: LinearLayout
     private val errorRetry by lazy { ErrorRetry(status) }
-    private var cursor: String? = null
-    private var done = false
-    private var busy = false
     private var categoryId = 0
-    private var allLanguages = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         AppFonts.install(this)
         setContentView(R.layout.page_grid)
         categoryId = intent.getIntExtra(EXTRA_ID, 0)
-        list = findViewById(R.id.list)
         status = findViewById(R.id.status)
         progress = findViewById<View>(R.id.progress).replaceWithSkeleton(4)
-        list.setPadding(dp(32), dp(24), dp(32), dp(40))
-        adapter = GridAdapter(
-            onClick = { Nav.onCardClick(this, it) },
-            onLongClick = { Nav.onCardLongClick(this, it) },
-            onNearEnd = { load() },
-        )
-        list.layoutManager = CenterGridLayoutManager(this, 4).apply { spanSizeLookup = adapter.spanLookup(4) }
-        list.adapter = adapter
-        list.itemAnimator = null
-        adapter.append(listOf(GridItem.Header(intent.getStringExtra(EXTRA_NAME).orEmpty())))
+        val list = findViewById<View>(R.id.list)
+        list.visibility = View.GONE
+        column = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            clipChildren = false
+            setPadding(0, dp(24), 0, dp(32))
+        }
+        val scroll = ScrollView(this).apply {
+            isFocusable = false
+            isVerticalScrollBarEnabled = false
+            clipChildren = false
+            addView(column, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        }
+        (list.parent as FrameLayout).addView(scroll, 0,
+            FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
         load()
     }
 
     private fun load() {
-        if (busy || done) return
-        busy = true
-        progress.setVisible(adapter.itemCount <= 1 && !errorRetry.showing)
-        val lang = if (allLanguages) null else Prefs(this).language.ifEmpty { null }
+        progress.setVisible(!errorRetry.showing)
+        val lang = Languages.mine(this)
         lifecycleScope.launch {
-            try {
-                var page = KickApi.livestreams(cursor = cursor, categoryId = categoryId, language = lang)
-                // Nothing in the chosen language: fall back to every language.
-                if (page.items.isEmpty() && cursor == null && lang != null) {
-                    allLanguages = true
-                    page = KickApi.livestreams(categoryId = categoryId)
-                }
-                val first = adapter.itemCount <= 1
-                adapter.append(page.items.map { GridItem.Stream(it) })
-                cursor = page.next
-                done = page.next == null
-                if (first) {
-                    errorRetry.hide()
-                    status.text = if (page.items.isEmpty()) getString(R.string.category_empty) else ""
-                    list.post { list.layoutManager?.findViewByPosition(1)?.requestFocus() }
-                }
-            } catch (e: kotlinx.coroutines.CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                // Not marked done, so the button (or scrolling on, for later pages) tries again.
-                if (adapter.itemCount <= 1) {
-                    errorRetry.show(getString(R.string.category_error), e) { load() }
-                    errorRetry.focusable?.requestFocus()
-                }
-            } finally {
-                busy = false
-                progress.setVisible(false)
+            val mine = lang?.let { async { runCatching { KickApi.livestreams(categoryId = categoryId, language = it) } } }
+            val world = async { runCatching { KickApi.livestreams(categoryId = categoryId) } }
+            val mineResult = mine?.await()
+            val worldResult = world.await()
+            progress.setVisible(false)
+            val here = mineResult?.getOrNull()
+            val all = worldResult.getOrNull()
+            if (here?.items.isNullOrEmpty() && all == null) {
+                errorRetry.show(getString(R.string.category_error), worldResult.exceptionOrNull()) { load() }
+                errorRetry.focusable?.requestFocus()
+                return@launch
             }
+            errorRetry.hide()
+            column.removeAllViews()
+            column.addView(TextView(this@CategoryActivity).apply {
+                text = intent.getStringExtra(EXTRA_NAME).orEmpty()
+                textSize = 26f
+                setTextColor(getColor(R.color.text_primary))
+                font(AppFonts.Weight.BLACK)
+                setPadding(dp(28), 0, dp(28), dp(14))
+            })
+            if (lang != null && here != null && here.items.isNotEmpty()) {
+                addRow(getString(R.string.home_top_live_in, Languages.label(this@CategoryActivity, lang)), here, lang)
+            }
+            if (all != null && all.items.isNotEmpty()) addRow(getString(R.string.category_worldwide), all, null)
+            status.text = if (column.childCount == 1) getString(R.string.category_empty) else ""
+            column.post { column.getChildAt(1)?.findViewById<View>(R.id.rowList)?.requestFocus() }
         }
+    }
+
+    /** A row of streams that starts with [first] and loads more as it's scrolled. */
+    private fun addRow(title: String, first: Page<LiveStream>, language: String?) {
+        var cursor = first.next
+        var busy = false
+        lateinit var adapter: GridAdapter
+        adapter = GridAdapter(
+            cardWidthPx = dp(CARD_DP),
+            onClick = { Nav.onCardClick(this, it) },
+            onLongClick = { Nav.onCardLongClick(this, it) },
+            onNearEnd = {
+                val from = cursor
+                if (!busy && from != null) {
+                    busy = true
+                    lifecycleScope.launch {
+                        // A page that fails is asked for again the next time the end comes near.
+                        runCatching { KickApi.livestreams(cursor = from, categoryId = categoryId, language = language) }.getOrNull()?.let { page ->
+                            val seen = adapter.items.map { it.key }.toSet()
+                            adapter.append(page.items.map { GridItem.Stream(it) }.filter { it.key !in seen })
+                            cursor = page.next
+                        }
+                        busy = false
+                    }
+                }
+            },
+        )
+        val row = column.inflate(R.layout.item_row)
+        row.findViewById<TextView>(R.id.rowTitle).text = title
+        row.findViewById<RecyclerView>(R.id.rowList).apply {
+            layoutParams.height = streamRowHeight(dp(CARD_DP))
+            layoutManager = LinearLayoutManager(this@CategoryActivity, LinearLayoutManager.HORIZONTAL, false)
+            itemAnimator = null
+            this.adapter = adapter
+        }
+        column.addView(row)
+        adapter.append(first.items.map { GridItem.Stream(it) })
     }
 }

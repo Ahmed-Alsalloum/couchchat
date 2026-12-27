@@ -312,7 +312,7 @@
     <string name="login_no_network">Phone sign-in needs the TV to be on Wi-Fi or Ethernet.</string>
     <!-- What's happening, shown on the TV and on the phone. -->
     <string name="login_loading">Loading <xliff:g id="address">kick.com</xliff:g>…</string>
-    <string name="login_scan">Scan the code and sign in on your phone.</string>
+    <string name="login_scan">Ready. Choose “Type it on the TV”, or scan the code with your phone.</string>
     <string name="login_waiting">Got it — waiting for <xliff:g id="address">kick.com</xliff:g> to finish loading…</string>
     <string name="login_signing_in">Signing in as <xliff:g id="user" example="ann">%1$s</xliff:g>…</string>
     <string name="login_enter_code">Kick sent a verification code to your email. Enter it on your phone.</string>

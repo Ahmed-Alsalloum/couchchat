@@ -516,14 +516,21 @@ object KickApi {
     suspend fun prediction(slug: String, streamStartMs: Long = 0): ChatPoll? =
         KickParse.prediction(get("https://kick.com/api/v2/channels/${path(slug)}/predictions/latest"), streamStartMs = streamStartMs)
 
-    /** The signed-in user for [token], or null if the token isn't valid. */
-    suspend fun me(token: String): Pair<String, String?>? = withContext(Dispatchers.IO) {
-        val req = Request.Builder().url("https://kick.com/api/v1/user").header("Authorization", "Bearer $token").build()
-        http.newCall(req).execute().use { resp ->
-            if (!resp.isSuccessful) return@withContext null
-            val o = runCatching { JSONObject(resp.body?.string().orEmpty()) }.getOrNull() ?: return@withContext null
-            val name = o.optStringOrNull("username") ?: return@withContext null
-            name to (o.optStringOrNull("profilepic") ?: o.optStringOrNull("profile_pic"))
+    /** Who a session belongs to; without an [account], [code] is Kick's answer (0 = none came). */
+    class AccountAnswer(val account: Pair<String, String?>?, val code: Int)
+
+    /** Looks up the account behind [token]: its name and picture. */
+    suspend fun account(token: String): AccountAnswer = withContext(Dispatchers.IO) {
+        try {
+            val req = Request.Builder().url("https://kick.com/api/v1/user").header("Authorization", "Bearer $token").build()
+            http.newCall(req).execute().use { resp ->
+                val o = if (resp.isSuccessful) runCatching { JSONObject(resp.body.string()) }.getOrNull() else null
+                val user = o?.optJSONObject("data") ?: o
+                val name = user?.optStringOrNull("username")
+                AccountAnswer(name?.let { it to (user.optStringOrNull("profilepic") ?: user.optStringOrNull("profile_pic")) }, resp.code)
+            }
+        } catch (e: java.io.IOException) {
+            AccountAnswer(null, 0)
         }
     }
 
