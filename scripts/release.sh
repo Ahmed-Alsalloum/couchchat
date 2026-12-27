@@ -22,7 +22,7 @@ cp "$apk" dist/CouchChat.apk   # fixed name -> stable .../releases/latest/downlo
 
 git tag -a "$tag" -m "CouchChat $version"
 git push origin "$tag"
-gh release create "$tag" "$apk" dist/CouchChat.apk --title "CouchChat $version" --notes "$notes"
+gh release create "$tag" --repo Ahmed-Alsalloum/couchchat "$apk" dist/CouchChat.apk --title "CouchChat $version" --notes "$notes"
 echo "Published $tag"
 
 # The short link for Downloader (ahmed-alsalloum.github.io/couchchat/tv.apk): the same file on GitHub Pages,
